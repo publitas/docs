@@ -10,7 +10,7 @@ search: false
 
 # Migrate from API v1
 
-API v1 will be deprecated. It is only available to accounts that already use it, and we'll announce the date it stops working well in advance. After that date, API v1 requests will return an error (HTTP 403 or 404).
+API v1 is deprecated and stops working on 1 June 2027. It is only available to accounts that already use it. From that date, API v1 requests will return an error (HTTP 403 or 404).
 
 ## Choose where to move
 
