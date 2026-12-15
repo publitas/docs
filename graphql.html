@@ -979,6 +979,15 @@ The product's custom label 9
 <td></td>
 </tr>
 <tr>
+<td colspan="2" valign="top"><strong id="externallinkhotspot.uid">uid</strong></td>
+<td valign="top"><a href="#id">ID</a></td>
+<td>
+
+Stable identifier that survives page operations and copies. Null until assigned.
+
+</td>
+</tr>
+<tr>
 <td colspan="2" valign="top"><strong id="externallinkhotspot.url">url</strong></td>
 <td valign="top"><a href="#string">String</a></td>
 <td></td>
@@ -992,6 +1001,102 @@ The product's custom label 9
 <td colspan="2" valign="top"><strong id="externallinkhotspot.zindex">zIndex</strong></td>
 <td valign="top"><a href="#int">Int</a></td>
 <td></td>
+</tr>
+</tbody>
+</table>
+<h3 id='geotarget'>GeoTarget</h3>
+<p>A geographic area the publication is meant for: a country, region, subregion, city or postal code, identified by ISO 3166 codes and Wikidata ids</p>
+
+<table>
+<thead>
+<tr>
+<th align="left">Field</th>
+<th align="right">Argument</th>
+<th align="left">Type</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td colspan="2" valign="top"><strong id="geotarget.cityname">cityName</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+The name of the city a postal code belongs to
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="geotarget.citywikidataid">cityWikidataId</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+The Wikidata id of the city a postal code belongs to
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="geotarget.countrycode">countryCode</strong></td>
+<td valign="top"><a href="#string">String</a>!</td>
+<td>
+
+The ISO 3166-1 alpha-2 code of the country, e.g. NL
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="geotarget.granularity">granularity</strong></td>
+<td valign="top"><a href="#geotargetgranularity">GeoTargetGranularity</a></td>
+<td>
+
+For a city, whether it is an area with an official boundary or a populated place. Empty for other levels, and when the provider does not say
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="geotarget.levelkind">levelKind</strong></td>
+<td valign="top"><a href="#geotargetlevelkind">GeoTargetLevelKind</a>!</td>
+<td>
+
+The level of the location: country, region, subregion, city or postal code
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="geotarget.name">name</strong></td>
+<td valign="top"><a href="#string">String</a>!</td>
+<td>
+
+The display name of the location.
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="geotarget.postalcode">postalCode</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+The postal code in upper case letters and digits only, e.g. 7511. Present on postal codes
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="geotarget.subdivisioncode">subdivisionCode</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+The ISO 3166-2 code of the region the location is in, e.g. NL-OV. Always present on regions
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="geotarget.wikidataid">wikidataId</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td>
+
+The Wikidata id of the location, e.g. Q10002, when one is known
+
+</td>
 </tr>
 </tbody>
 </table>
@@ -1072,6 +1177,15 @@ The product's custom label 9
 <td colspan="2" valign="top"><strong id="imagehotspot.top">top</strong></td>
 <td valign="top"><a href="#float">Float</a>!</td>
 <td></td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="imagehotspot.uid">uid</strong></td>
+<td valign="top"><a href="#id">ID</a></td>
+<td>
+
+Stable identifier that survives page operations and copies. Null until assigned.
+
+</td>
 </tr>
 <tr>
 <td colspan="2" valign="top"><strong id="imagehotspot.url">url</strong></td>
@@ -1160,6 +1274,15 @@ The product's custom label 9
 <td colspan="2" valign="top"><strong id="page.text">text</strong></td>
 <td valign="top"><a href="#string">String</a></td>
 <td></td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="page.uid">uid</strong></td>
+<td valign="top"><a href="#id">ID</a></td>
+<td>
+
+Stable identifier that survives page operations and copies. Null until assigned.
+
+</td>
 </tr>
 <tr>
 <td colspan="2" valign="top"><strong id="page.width">width</strong></td>
@@ -1263,6 +1386,15 @@ When paginating backwards, the cursor to continue.
 <td></td>
 </tr>
 <tr>
+<td colspan="2" valign="top"><strong id="pagereferencehotspot.uid">uid</strong></td>
+<td valign="top"><a href="#id">ID</a></td>
+<td>
+
+Stable identifier that survives page operations and copies. Null until assigned.
+
+</td>
+</tr>
+<tr>
 <td colspan="2" valign="top"><strong id="pagereferencehotspot.width">width</strong></td>
 <td valign="top"><a href="#float">Float</a>!</td>
 <td></td>
@@ -1315,6 +1447,21 @@ When paginating backwards, the cursor to continue.
 <tr>
 <td colspan="2" valign="top"><strong id="product.availability">availability</strong></td>
 <td valign="top"><a href="#string">String</a></td>
+<td></td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="product.basemeasurequantity">baseMeasureQuantity</strong></td>
+<td valign="top"><a href="#float">Float</a></td>
+<td></td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="product.basemeasureunit">baseMeasureUnit</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td></td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="product.basepriceperunit">basePricePerUnit</strong></td>
+<td valign="top"><a href="#float">Float</a></td>
 <td></td>
 </tr>
 <tr>
@@ -1613,6 +1760,15 @@ Legacy, prefer customLabels field
 <td></td>
 </tr>
 <tr>
+<td colspan="2" valign="top"><strong id="producthotspot.uid">uid</strong></td>
+<td valign="top"><a href="#id">ID</a></td>
+<td>
+
+Stable identifier that survives page operations and copies. Null until assigned.
+
+</td>
+</tr>
+<tr>
 <td colspan="2" valign="top"><strong id="producthotspot.width">width</strong></td>
 <td valign="top"><a href="#float">Float</a>!</td>
 <td></td>
@@ -1666,6 +1822,15 @@ Legacy, prefer customLabels field
 <td></td>
 </tr>
 <tr>
+<td colspan="2" valign="top"><strong id="publication.geotargets">geoTargets</strong></td>
+<td valign="top">[<a href="#geotarget">GeoTarget</a>!]!</td>
+<td>
+
+The publication geographical targets, inherited from the collection or group when unset on the content
+
+</td>
+</tr>
+<tr>
 <td colspan="2" valign="top"><strong id="publication.groupid">groupId</strong></td>
 <td valign="top"><a href="#id">ID</a>!</td>
 <td></td>
@@ -1698,6 +1863,15 @@ The group's URL slug. Consists of lowercase letters, numbers, hyphens, and under
 <td colspan="2" valign="top"><strong id="publication.layout">layout</strong></td>
 <td valign="top"><a href="#string">String</a>!</td>
 <td></td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="publication.masterpublicationid">masterPublicationId</strong></td>
+<td valign="top"><a href="#id">ID</a></td>
+<td>
+
+The publication this one is a variant of, when it is one
+
+</td>
 </tr>
 <tr>
 <td colspan="2" valign="top"><strong id="publication.offlineat">offlineAt</strong></td>
@@ -1798,6 +1972,15 @@ Returns the last _n_ elements from the list.
 <td valign="top"><a href="#iso8601date">ISO8601Date</a></td>
 <td></td>
 </tr>
+<tr>
+<td colspan="2" valign="top"><strong id="publication.variantcount">variantCount</strong></td>
+<td valign="top"><a href="#int">Int</a>!</td>
+<td>
+
+How many live variants this publication has, listed here or not
+
+</td>
+</tr>
 </tbody>
 </table>
 <h3 id='publicationlistitem'>PublicationListItem</h3>
@@ -1846,6 +2029,20 @@ The group's URL slug. Consists of lowercase letters, numbers, hyphens, and under
 <td></td>
 </tr>
 <tr>
+<td colspan="2" valign="top"><strong id="publicationlistitem.masterpublicationid">masterPublicationId</strong></td>
+<td valign="top"><a href="#id">ID</a></td>
+<td>
+
+The publication this one is a variant of, when it is one
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="publicationlistitem.onlineat">onlineAt</strong></td>
+<td valign="top"><a href="#iso8601datetime">ISO8601DateTime</a></td>
+<td></td>
+</tr>
+<tr>
 <td colspan="2" valign="top"><strong id="publicationlistitem.publicationslug">publicationSlug</strong></td>
 <td valign="top"><a href="#string">String</a>!</td>
 <td>
@@ -1873,6 +2070,15 @@ The publication's URL slug. Consists of lowercase letters, numbers, hyphens, and
 <td colspan="2" valign="top"><strong id="publicationlistitem.validfrom">validFrom</strong></td>
 <td valign="top"><a href="#iso8601date">ISO8601Date</a></td>
 <td></td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="publicationlistitem.variantcount">variantCount</strong></td>
+<td valign="top"><a href="#int">Int</a>!</td>
+<td>
+
+How many live variants this publication has, listed here or not
+
+</td>
 </tr>
 </tbody>
 </table>
@@ -2005,6 +2211,15 @@ The item at the end of the edge.
 <td></td>
 </tr>
 <tr>
+<td colspan="2" valign="top"><strong id="slideshowhotspot.uid">uid</strong></td>
+<td valign="top"><a href="#id">ID</a></td>
+<td>
+
+Stable identifier that survives page operations and copies. Null until assigned.
+
+</td>
+</tr>
+<tr>
 <td colspan="2" valign="top"><strong id="slideshowhotspot.width">width</strong></td>
 <td valign="top"><a href="#float">Float</a>!</td>
 <td></td>
@@ -2056,6 +2271,15 @@ The item at the end of the edge.
 <td colspan="2" align="right" valign="top">types</td>
 <td valign="top">[<a href="#hotspotcategory">HotspotCategory</a>!]</td>
 <td></td>
+</tr>
+<tr>
+<td colspan="2" align="right" valign="top">options</td>
+<td valign="top">[<a href="#hotspotoptions">HotspotOptions</a>!]</td>
+<td>
+
+Options that narrow the hotspots returned. Leave empty to get every hotspot.
+
+</td>
 </tr>
 <tr>
 <td colspan="2" valign="top"><strong id="spread.id">id</strong></td>
@@ -2193,6 +2417,15 @@ The item at the end of the edge.
 <td></td>
 </tr>
 <tr>
+<td colspan="2" valign="top"><strong id="videohotspot.uid">uid</strong></td>
+<td valign="top"><a href="#id">ID</a></td>
+<td>
+
+Stable identifier that survives page operations and copies. Null until assigned.
+
+</td>
+</tr>
+<tr>
 <td colspan="2" valign="top"><strong id="videohotspot.videoautoplay">videoAutoplay</strong></td>
 <td valign="top"><a href="#boolean">Boolean</a></td>
 <td></td>
@@ -2249,7 +2482,65 @@ The item at the end of the edge.
 </tr>
 </tbody>
 </table>
-<h2 id='enums'>Enums</h2><h3 id='hotspotcategory'>HotspotCategory</h3>
+<h2 id='enums'>Enums</h2><h3 id='geotargetgranularity'>GeoTargetGranularity</h3>
+<table>
+<thead>
+<tr>
+<th align="left">Value</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td valign="top"><strong>ADMINISTRATIVE</strong></td>
+<td>
+
+An area with an official boundary, such as a municipality
+
+</td>
+</tr>
+<tr>
+<td valign="top"><strong>SETTLEMENT</strong></td>
+<td>
+
+A populated place without an official boundary, such as a village or hamlet
+
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id='geotargetlevelkind'>GeoTargetLevelKind</h3>
+<table>
+<thead>
+<tr>
+<th align="left">Value</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td valign="top"><strong>COUNTRY</strong></td>
+<td></td>
+</tr>
+<tr>
+<td valign="top"><strong>REGION</strong></td>
+<td></td>
+</tr>
+<tr>
+<td valign="top"><strong>SUBREGION</strong></td>
+<td></td>
+</tr>
+<tr>
+<td valign="top"><strong>CITY</strong></td>
+<td></td>
+</tr>
+<tr>
+<td valign="top"><strong>POSTAL_CODE</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id='hotspotcategory'>HotspotCategory</h3>
 <table>
 <thead>
 <tr>
@@ -2281,6 +2572,27 @@ The item at the end of the edge.
 <tr>
 <td valign="top"><strong>SLIDESHOW</strong></td>
 <td></td>
+</tr>
+</tbody>
+</table>
+<h3 id='hotspotoptions'>HotspotOptions</h3>
+<p>Options that narrow the hotspots returned for a spread.</p>
+
+<table>
+<thead>
+<tr>
+<th align="left">Value</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td valign="top"><strong>EXCLUDE_EMBEDDED_IMAGES</strong></td>
+<td>
+
+Leaves out non-GIF image hotspots in Embed or Interactive embed mode.
+
+</td>
 </tr>
 </tbody>
 </table>
@@ -2350,6 +2662,15 @@ The item at the end of the edge.
 <td colspan="2" valign="top"><strong id="hotspot.top">top</strong></td>
 <td valign="top"><a href="#float">Float</a>!</td>
 <td></td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="hotspot.uid">uid</strong></td>
+<td valign="top"><a href="#id">ID</a></td>
+<td>
+
+Stable identifier that survives page operations and copies. Null until assigned.
+
+</td>
 </tr>
 <tr>
 <td colspan="2" valign="top"><strong id="hotspot.width">width</strong></td>

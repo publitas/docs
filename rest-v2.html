@@ -348,6 +348,12 @@
                   <li>
                     <a href="#archive-publication" class="toc-h2 toc-link" data-title="Archive Publication">Archive Publication</a>
                   </li>
+                  <li>
+                    <a href="#create-a-variant" class="toc-h2 toc-link" data-title="Create a variant">Create a variant</a>
+                  </li>
+                  <li>
+                    <a href="#apply-changes-to-variants" class="toc-h2 toc-link" data-title="Apply changes to variants">Apply changes to variants</a>
+                  </li>
               </ul>
           </li>
           <li>
@@ -455,6 +461,17 @@
                   </li>
                   <li>
                     <a href="#get-a-specific-conversion" class="toc-h2 toc-link" data-title="Get a specific conversion">Get a specific conversion</a>
+                  </li>
+              </ul>
+          </li>
+          <li>
+            <a href="#background-tasks" class="toc-h1 toc-link" data-title="Background Tasks">Background Tasks</a>
+              <ul class="toc-list-h2">
+                  <li>
+                    <a href="#list-background-tasks-of-a-publication" class="toc-h2 toc-link" data-title="List background tasks of a publication">List background tasks of a publication</a>
+                  </li>
+                  <li>
+                    <a href="#get-a-specific-background-task" class="toc-h2 toc-link" data-title="Get a specific background task">Get a specific background task</a>
                   </li>
               </ul>
           </li>
@@ -689,7 +706,10 @@ curl https://api.publitas.com/v2/groups/1/publications <span class="se">\</span>
       </span><span class="nl">"override_mobile_layout"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
       </span><span class="nl">"content_goal"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
       </span><span class="nl">"content_goal_other"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
-      </span><span class="nl">"format_type"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="w">
+      </span><span class="nl">"format_type"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"master_publication_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"publication_variant_count"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"cloning"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w">
     </span><span class="p">},</span><span class="w">
     </span><span class="p">{</span><span class="w">
       </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">
@@ -722,7 +742,10 @@ curl https://api.publitas.com/v2/groups/1/publications <span class="se">\</span>
       </span><span class="nl">"override_mobile_layout"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
       </span><span class="nl">"content_goal"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
       </span><span class="nl">"content_goal_other"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
-      </span><span class="nl">"format_type"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="w">
+      </span><span class="nl">"format_type"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"master_publication_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"publication_variant_count"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"cloning"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w">
     </span><span class="p">}</span><span class="w">
   </span><span class="p">]</span><span class="w">
 </span><span class="p">}</span><span class="w">
@@ -907,6 +930,21 @@ curl https://api.publitas.com/v2/groups/1/publications <span class="se">\</span>
 <td>String</td>
 <td>The format type of the publication</td>
 </tr>
+<tr>
+<td>master_publication_id</td>
+<td>Integer</td>
+<td>ID of the publication this one is a variant of, or <code>null</code> when it is not a variant</td>
+</tr>
+<tr>
+<td>publication_variant_count</td>
+<td>Integer</td>
+<td>Number of live variants created from this publication. Archived variants are not counted</td>
+</tr>
+<tr>
+<td>cloning</td>
+<td>Boolean</td>
+<td><code>true</code> while a variant created in its master&#39;s group is still being copied; wait for <code>false</code> before applying changes to it</td>
+</tr>
 </tbody></table>
 
 <p>The <code>state</code> field can have one of the following values:</p>
@@ -990,7 +1028,10 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/publications/222"</s
       </span><span class="nl">"override_mobile_layout"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
       </span><span class="nl">"content_goal"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
       </span><span class="nl">"content_goal_other"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
-      </span><span class="nl">"format_type"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="w">
+      </span><span class="nl">"format_type"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"master_publication_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"publication_variant_count"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"cloning"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w">
     </span><span class="p">}</span><span class="w">
   </span><span class="p">]</span><span class="w">
 </span><span class="p">}</span><span class="w">
@@ -1010,6 +1051,20 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/publications/222"</s
 <tr>
 <td>Publication ID</td>
 <td>The ID of a specific publication</td>
+</tr>
+</tbody></table>
+<h3 id='query-parameters-2'>Query Parameters</h3>
+<table><thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>show_variant_details</td>
+<td>Boolean</td>
+<td>When <code>true</code>, the response also carries <code>pending_variant_changes</code>: <code>true</code> when the publication is a master with changes not yet applied to its variants, <code>false</code> when its variants are up to date, <code>null</code> when it has no variants. Computing it reads the publication content, so request it only when you need it</td>
 </tr>
 </tbody></table>
 <h2 id='create-a-publication'>Create a publication</h2><div class="highlight"><pre class="highlight shell tab-shell"><code><span class="c"># This will create a publication with the title Winter2014, browser title BrowserWinter2014, description Winter2014Description and source URL http://example.com/winter2014.pdf.</span>
@@ -1051,7 +1106,10 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/publications"</span>
     </span><span class="nl">"override_mobile_layout"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
     </span><span class="nl">"content_goal"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
     </span><span class="nl">"content_goal_other"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"format_type"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="w">
+    </span><span class="nl">"format_type"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"master_publication_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"publication_variant_count"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"cloning"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w">
   </span><span class="p">}</span><span class="w">
 </span><span class="p">}</span><span class="w">
 </span></code></pre></div><h3 id='http-request-3'>HTTP Request</h3>
@@ -1249,7 +1307,10 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/publications/3"</spa
     </span><span class="nl">"override_mobile_layout"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
     </span><span class="nl">"content_goal"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
     </span><span class="nl">"content_goal_other"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
-    </span><span class="nl">"format_type"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="w">
+    </span><span class="nl">"format_type"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"master_publication_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"publication_variant_count"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"cloning"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w">
   </span><span class="p">}</span><span class="w">
 </span><span class="p">}</span><span class="w">
 </span></code></pre></div><h3 id='http-request-4'>HTTP Request</h3>
@@ -1465,7 +1526,10 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/publications/222/onl
       </span><span class="nl">"override_mobile_layout"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
       </span><span class="nl">"content_goal"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
       </span><span class="nl">"content_goal_other"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
-      </span><span class="nl">"format_type"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="w">
+      </span><span class="nl">"format_type"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"master_publication_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"publication_variant_count"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"cloning"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w">
     </span><span class="p">}</span><span class="w">
   </span><span class="p">]</span><span class="w">
 </span><span class="p">}</span><span class="w">
@@ -1528,7 +1592,10 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/publications/222/off
       </span><span class="nl">"override_mobile_layout"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
       </span><span class="nl">"content_goal"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
       </span><span class="nl">"content_goal_other"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
-      </span><span class="nl">"format_type"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="w">
+      </span><span class="nl">"format_type"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"master_publication_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"publication_variant_count"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"cloning"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w">
     </span><span class="p">}</span><span class="w">
   </span><span class="p">]</span><span class="w">
 </span><span class="p">}</span><span class="w">
@@ -1575,7 +1642,10 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/publications/222/unl
       </span><span class="nl">"override_mobile_layout"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
       </span><span class="nl">"content_goal"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
       </span><span class="nl">"content_goal_other"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
-      </span><span class="nl">"format_type"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="w">
+      </span><span class="nl">"format_type"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"master_publication_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"publication_variant_count"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"cloning"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w">
     </span><span class="p">}</span><span class="w">
   </span><span class="p">]</span><span class="w">
 </span><span class="p">}</span><span class="w">
@@ -1625,6 +1695,220 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/publications/222"</s
 <td>The ID of a specific publication</td>
 </tr>
 </tbody></table>
+<h3 id='response-codes-4'>Response codes</h3>
+<table><thead>
+<tr>
+<th>Code</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>204</td>
+<td>No Content - Publication archived</td>
+</tr>
+<tr>
+<td>404</td>
+<td>Not Found - Publication does not exist</td>
+</tr>
+<tr>
+<td>422</td>
+<td>Unprocessable Entity - The publication has variants. Archive its variants before archiving the master</td>
+</tr>
+</tbody></table>
+<h2 id='create-a-variant'>Create a variant</h2><div class="highlight"><pre class="highlight shell tab-shell"><code><span class="c"># This will create a variant of publication 222 in group 2, titled "Spring 2014 Nord" and filed in collection 5.</span>
+curl <span class="s2">"https://api.publitas.com/v2/groups/1/publications/222/variants"</span> <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s2">"Authorization: ApiKey &lt;api_key&gt;"</span> <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s2">"Content-Type: application/json"</span> <span class="se">\</span>
+  <span class="nt">--data</span> <span class="s1">'{"variant": {"group_id": 2, "title": "Spring 2014 Nord", "collection_id": 5}}'</span>
+</code></pre></div>
+<blockquote>
+<p>The above command returns JSON structured like this:</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"publication"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">223</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Spring 2014 Nord"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"browser_title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Browser Spring 2014"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Spring 2014 description"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"slug"</span><span class="p">:</span><span class="w"> </span><span class="s2">"spring-2014-nord"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://api.publitas.com/v2/groups/2/publications/223"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"cover_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://view.publitas.com/2/223/pages/fb7be8c8211c15f3b5aa6e7527fe6fe2efb4f60c-at800.jpg"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"page_count"</span><span class="p">:</span><span class="w"> </span><span class="mi">52</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"pdf_download_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://view.publitas.com/2/223/pdfs/ba113516-f927-4f81-a814-68d050d8fb85.pdf?response-content-disposition=attachment%3B+filename%2A%3DUTF-8%27%27Browser%2520Spring%25202014.pdf"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"offline"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"online_at"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"offline_at"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"schedule_online_at"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"schedule_offline_at"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"public_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://view.publitas.com/nord-group/spring-2014-nord"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"metatag_ids"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span><span class="w">
+    </span><span class="nl">"valid_from"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"collection_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"disable_seo"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"language"</span><span class="p">:</span><span class="w"> </span><span class="s2">"en"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"secured"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"show_related_publications"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"auto_related_publications"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"test"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"custom_header"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"force_single_page_on_mobile"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"mobile_vertical_scroll"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"override_mobile_layout"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"content_goal"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"content_goal_other"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"format_type"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"master_publication_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">222</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"publication_variant_count"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"cloning"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div>
+<p>A variant is a copy of a publication, its master, that stays linked to it. Changes made to the master can later be pushed to every variant with <a href="#apply-changes-to-variants">Apply changes to variants</a>, while each variant keeps the local edits made on it. The variant is created offline with the master&#39;s pages and hotspots, in the master&#39;s group or in any other group your API key can manage. Requires the master-variant publications feature to be enabled on the account.</p>
+<h3 id='http-request-9'>HTTP Request</h3>
+<p><code>POST https://api.publitas.com/v2/groups/&lt;Group ID&gt;/publications/&lt;Publication ID&gt;/variants</code></p>
+<h3 id='url-parameters-6'>URL Parameters</h3>
+<table><thead>
+<tr>
+<th>Parameter</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>Group ID</td>
+<td>The ID of the master&#39;s group</td>
+</tr>
+<tr>
+<td>Publication ID</td>
+<td>The ID of the publication to use as a master</td>
+</tr>
+</tbody></table>
+<h3 id='request-body-parameters-3'>Request body parameters</h3>
+<p>The following fields need to be sent within a variant scope (see the right panel for an example):</p>
+
+<table><thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>group_id</td>
+<td>Integer</td>
+<td>Yes</td>
+<td>The group to create the variant in. The master&#39;s own group or another group your API key can manage</td>
+</tr>
+<tr>
+<td>title</td>
+<td>String</td>
+<td>Yes</td>
+<td>The title of the variant</td>
+</tr>
+<tr>
+<td>collection_id</td>
+<td>Integer</td>
+<td>No</td>
+<td>A collection of the target group to file the variant in</td>
+</tr>
+</tbody></table>
+<h3 id='response-codes-5'>Response codes</h3>
+<table><thead>
+<tr>
+<th>Code</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>201</td>
+<td>Created - The variant is returned in the publication payload, with <code>master_publication_id</code> set. When it is created in the master&#39;s own group the copy finishes in the background and <code>cloning</code> reads <code>true</code> until it is done</td>
+</tr>
+<tr>
+<td>403</td>
+<td>Forbidden - Read-only API key</td>
+</tr>
+<tr>
+<td>404</td>
+<td>Not Found - The master, the target group or the collection is not accessible with this API key</td>
+</tr>
+<tr>
+<td>412</td>
+<td>Precondition Failed - <code>group_id</code> or <code>title</code> is missing</td>
+</tr>
+<tr>
+<td>422</td>
+<td>Unprocessable Entity - The feature is not enabled on the account, or the publication cannot become a master: it is itself a variant, it is still converting, or it uses adaptive content or a constrained layout. Nothing is created</td>
+</tr>
+</tbody></table>
+<h2 id='apply-changes-to-variants'>Apply changes to variants</h2><div class="highlight"><pre class="highlight shell tab-shell"><code><span class="c"># This will apply the changes made to publication 222 since the previous apply to all of its variants.</span>
+curl <span class="s2">"https://api.publitas.com/v2/groups/1/publications/222/apply_to_variants"</span> <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s2">"Authorization: ApiKey &lt;api_key&gt;"</span> <span class="se">\</span>
+  <span class="nt">-X</span> POST
+</code></pre></div>
+<blockquote>
+<p>The above command returns a 202 with the background task that performs the apply:</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"background_task"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">160</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"publication_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">222</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"apply_to_variants"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"new"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"progress"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"total"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nl">"processed"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nl">"finished"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nl">"failed"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="nl">"result"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"failed_variant_ids"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span><span class="w"> </span><span class="nl">"unchanged_variant_ids"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="nl">"error_message"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-07T10:15:03.075+01:00"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-07T10:15:03.075+01:00"</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div>
+<p>Pushes the hotspot changes made on the master since the previous apply to every variant, keeping the local edits made on each variant. The apply runs asynchronously: poll the returned task through <a href="#background-tasks">Background Tasks</a> until its <code>state</code> is <code>finished</code> or <code>failed</code>. Applying when nothing changed is allowed and lists every variant under <code>unchanged_variant_ids</code>; a variant that failed in a previous apply is retried by the next one.</p>
+<h3 id='http-request-10'>HTTP Request</h3>
+<p><code>POST https://api.publitas.com/v2/groups/&lt;Group ID&gt;/publications/&lt;Publication ID&gt;/apply_to_variants</code></p>
+<h3 id='url-parameters-7'>URL Parameters</h3>
+<table><thead>
+<tr>
+<th>Parameter</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>Group ID</td>
+<td>The ID of a specific group</td>
+</tr>
+<tr>
+<td>Publication ID</td>
+<td>The ID of the master publication</td>
+</tr>
+</tbody></table>
+<h3 id='response-codes-6'>Response codes</h3>
+<table><thead>
+<tr>
+<th>Code</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>202</td>
+<td>Accepted - The apply task was created</td>
+</tr>
+<tr>
+<td>403</td>
+<td>Forbidden - Read-only API key</td>
+</tr>
+<tr>
+<td>404</td>
+<td>Not Found - Publication does not exist</td>
+</tr>
+<tr>
+<td>409</td>
+<td>Conflict - Another apply of this publication is still queued or running. No new task is created</td>
+</tr>
+<tr>
+<td>422</td>
+<td>Unprocessable Entity - The publication has no variants</td>
+</tr>
+</tbody></table>
 <h1 id='metatags'>Metatags</h1><h2 id='list-all-metatags-of-a-group'>List all metatags of a group</h2><div class="highlight"><pre class="highlight shell tab-shell"><code><span class="c"># This will retrieve all metatags for a group</span>
 curl  <span class="s2">"https://api.publitas.com/v2/groups/1/metatags"</span> <span class="se">\</span>
   <span class="nt">-H</span> <span class="s2">"Authorization: ApiKey &lt;api_key&gt;"</span>
@@ -1648,9 +1932,9 @@ curl  <span class="s2">"https://api.publitas.com/v2/groups/1/metatags"</span> <s
     </span><span class="p">}</span><span class="w">
   </span><span class="p">]</span><span class="w">
 </span><span class="p">}</span><span class="w">
-</span></code></pre></div><h3 id='http-request-9'>HTTP Request</h3>
+</span></code></pre></div><h3 id='http-request-11'>HTTP Request</h3>
 <p><code>GET https://api.publitas.com/v2/groups/&lt;Group ID&gt;/metatags</code></p>
-<h3 id='url-parameters-6'>URL Parameters</h3>
+<h3 id='url-parameters-8'>URL Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -1662,7 +1946,7 @@ curl  <span class="s2">"https://api.publitas.com/v2/groups/1/metatags"</span> <s
 <td>The ID of a specific group</td>
 </tr>
 </tbody></table>
-<h3 id='query-parameters-2'>Query Parameters</h3>
+<h3 id='query-parameters-3'>Query Parameters</h3>
 <p>See the <a href="#pagination">Pagination</a> section for pagination parameters.</p>
 
 <p>The JSON response returns a list of metatags with the following attributes:</p>
@@ -1712,9 +1996,9 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/metatags/222"</span>
     </span><span class="p">}</span><span class="w">
   </span><span class="p">]</span><span class="w">
 </span><span class="p">}</span><span class="w">
-</span></code></pre></div><h3 id='http-request-10'>HTTP Request</h3>
+</span></code></pre></div><h3 id='http-request-12'>HTTP Request</h3>
 <p><code>GET https://api.publitas.com/v2/groups/&lt;Group ID&gt;/metatags/&lt;Metatag ID&gt;</code></p>
-<h3 id='url-parameters-7'>URL Parameters</h3>
+<h3 id='url-parameters-9'>URL Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -1746,9 +2030,9 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/metatags"</span> <sp
     </span><span class="nl">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"value_3"</span><span class="w">
   </span><span class="p">}</span><span class="w">
 </span><span class="p">}</span><span class="w">
-</span></code></pre></div><h3 id='http-request-11'>HTTP Request</h3>
+</span></code></pre></div><h3 id='http-request-13'>HTTP Request</h3>
 <p><code>POST https://api.publitas.com/v2/groups/&lt;Group ID&gt;/metatags</code></p>
-<h3 id='url-parameters-8'>URL Parameters</h3>
+<h3 id='url-parameters-10'>URL Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -1760,7 +2044,7 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/metatags"</span> <sp
 <td>The ID of a specific group</td>
 </tr>
 </tbody></table>
-<h3 id='request-body-parameters-3'>Request body parameters</h3>
+<h3 id='request-body-parameters-4'>Request body parameters</h3>
 <p>The following fields need to be sent within a metatag scope (see the right panel for an example):</p>
 
 <table><thead>
@@ -1801,9 +2085,9 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/metatags/3"</span> <
     </span><span class="nl">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"value_4"</span><span class="w">
   </span><span class="p">}</span><span class="w">
 </span><span class="p">}</span><span class="w">
-</span></code></pre></div><h3 id='http-request-12'>HTTP Request</h3>
+</span></code></pre></div><h3 id='http-request-14'>HTTP Request</h3>
 <p><code>PUT https://api.publitas.com/v2/groups/&lt;Group ID&gt;/metatags/&lt;Metatag ID&gt;</code></p>
-<h3 id='url-parameters-9'>URL Parameters</h3>
+<h3 id='url-parameters-11'>URL Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -1819,7 +2103,7 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/metatags/3"</span> <
 <td>The ID of a specific metatag</td>
 </tr>
 </tbody></table>
-<h3 id='request-body-parameters-4'>Request body parameters</h3>
+<h3 id='request-body-parameters-5'>Request body parameters</h3>
 <p>The following fields need to be sent within a metatag scope (see the right panel for an example):</p>
 
 <table><thead>
@@ -1862,9 +2146,9 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/metatags/4?force_del
 <blockquote>
 <p>The above command returns a 204 with no content</p>
 </blockquote>
-<h3 id='http-request-13'>HTTP Request</h3>
+<h3 id='http-request-15'>HTTP Request</h3>
 <p><code>DELETE https://api.publitas.com/v2/groups/&lt;Group ID&gt;/metatags/&lt;Metatag ID&gt;</code></p>
-<h3 id='url-parameters-10'>URL Parameters</h3>
+<h3 id='url-parameters-12'>URL Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -1907,9 +2191,9 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/collections"</span> 
     </span><span class="p">}</span><span class="w">
   </span><span class="p">]</span><span class="w">
 </span><span class="p">}</span><span class="w">
-</span></code></pre></div><h3 id='http-request-14'>HTTP Request</h3>
+</span></code></pre></div><h3 id='http-request-16'>HTTP Request</h3>
 <p><code>GET https://api.publitas.com/v2/groups/&lt;Group ID&gt;/collections</code></p>
-<h3 id='url-parameters-11'>URL Parameters</h3>
+<h3 id='url-parameters-13'>URL Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -1921,7 +2205,7 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/collections"</span> 
 <td>The ID of a specific group</td>
 </tr>
 </tbody></table>
-<h3 id='query-parameters-3'>Query Parameters</h3>
+<h3 id='query-parameters-4'>Query Parameters</h3>
 <p>See the <a href="#pagination">Pagination</a> section for pagination parameters.</p>
 
 <p>The JSON response returns a list of collections with the following attributes:</p>
@@ -1969,9 +2253,9 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/collections/42"</spa
     </span><span class="nl">"current_product_library_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="w">
   </span><span class="p">}</span><span class="w">
 </span><span class="p">}</span><span class="w">
-</span></code></pre></div><h3 id='http-request-15'>HTTP Request</h3>
+</span></code></pre></div><h3 id='http-request-17'>HTTP Request</h3>
 <p><code>GET https://api.publitas.com/v2/groups/&lt;Group ID&gt;/collections/&lt;Collection ID&gt;</code></p>
-<h3 id='url-parameters-12'>URL Parameters</h3>
+<h3 id='url-parameters-14'>URL Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -1987,9 +2271,9 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/collections/42"</spa
 <td>The ID of a specific collection</td>
 </tr>
 </tbody></table>
-<h2 id='create-a-collection'>Create a collection</h2><h3 id='http-request-16'>HTTP Request</h3>
+<h2 id='create-a-collection'>Create a collection</h2><h3 id='http-request-18'>HTTP Request</h3>
 <p><code>POST https://api.publitas.com/v2/groups/&lt;Group ID&gt;/collections</code></p>
-<h3 id='url-parameters-13'>URL Parameters</h3>
+<h3 id='url-parameters-15'>URL Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -2018,7 +2302,7 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/collections/42"</spa
     </span><span class="nl">"current_product_library_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="w">
   </span><span class="p">}</span><span class="w">
 </span><span class="p">}</span><span class="w">
-</span></code></pre></div><h3 id='request-body-parameters-5'>Request body parameters</h3>
+</span></code></pre></div><h3 id='request-body-parameters-6'>Request body parameters</h3>
 <p>The following fields need to be sent within a collection scope (see the right panel for an example):</p>
 
 <table><thead>
@@ -2053,9 +2337,9 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/collections/42"</spa
     </span><span class="nl">"current_product_library_id"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="w">
   </span><span class="p">}</span><span class="w">
 </span><span class="p">}</span><span class="w">
-</span></code></pre></div><h3 id='http-request-17'>HTTP Request</h3>
+</span></code></pre></div><h3 id='http-request-19'>HTTP Request</h3>
 <p><code>PUT https://api.publitas.com/v2/groups/&lt;Group ID&gt;/collections/&lt;Collection ID&gt;</code></p>
-<h3 id='url-parameters-14'>URL Parameters</h3>
+<h3 id='url-parameters-16'>URL Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -2071,7 +2355,7 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/collections/42"</spa
 <td>The ID of the collection to update</td>
 </tr>
 </tbody></table>
-<h3 id='request-body-parameters-6'>Request body parameters</h3>
+<h3 id='request-body-parameters-7'>Request body parameters</h3>
 <p>The following fields need to be sent within a collection scope (see the right panel for an example):</p>
 
 <table><thead>
@@ -2095,9 +2379,9 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/collections/42"</spa
 <td>ID of the product library to associate, or <code>null</code> to clear</td>
 </tr>
 </tbody></table>
-<h2 id='delete-a-collection'>Delete a collection</h2><h3 id='http-request-18'>HTTP Request</h3>
+<h2 id='delete-a-collection'>Delete a collection</h2><h3 id='http-request-20'>HTTP Request</h3>
 <p><code>DELETE https://api.publitas.com/v2/groups/&lt;Group ID&gt;/collections/&lt;Collection ID&gt;</code></p>
-<h3 id='url-parameters-15'>URL Parameters</h3>
+<h3 id='url-parameters-17'>URL Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -2115,7 +2399,7 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/collections/42"</spa
 </tbody></table>
 <div class="highlight"><pre class="highlight shell tab-shell"><code>curl <span class="nt">-X</span> DELETE <span class="s2">"https://api.publitas.com/v2/groups/1/collections/42"</span> <span class="se">\</span>
   <span class="nt">-H</span> <span class="s2">"Authorization: ApiKey &lt;api_key&gt;"</span>
-</code></pre></div><h3 id='response-codes-4'>Response codes</h3>
+</code></pre></div><h3 id='response-codes-7'>Response codes</h3>
 <table><thead>
 <tr>
 <th>Code</th>
@@ -2185,9 +2469,9 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/product_libraries"</
     </span><span class="p">}</span><span class="w">
   </span><span class="p">]</span><span class="w">
 </span><span class="p">}</span><span class="w">
-</span></code></pre></div><h3 id='http-request-19'>HTTP Request</h3>
+</span></code></pre></div><h3 id='http-request-21'>HTTP Request</h3>
 <p><code>GET https://api.publitas.com/v2/groups/&lt;Group ID&gt;/product_libraries</code></p>
-<h3 id='url-parameters-16'>URL Parameters</h3>
+<h3 id='url-parameters-18'>URL Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -2199,7 +2483,7 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/product_libraries"</
 <td>The ID of a specific group</td>
 </tr>
 </tbody></table>
-<h3 id='query-parameters-4'>Query Parameters</h3>
+<h3 id='query-parameters-5'>Query Parameters</h3>
 <p>See the <a href="#pagination">Pagination</a> section for pagination parameters.</p>
 
 <p>The JSON response returns a list of product libraries with the following attributes:</p>
@@ -2349,9 +2633,9 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/product_libraries/1"
     </span><span class="p">}</span><span class="w">
   </span><span class="p">}</span><span class="w">
 </span><span class="p">}</span><span class="w">
-</span></code></pre></div><h3 id='http-request-20'>HTTP Request</h3>
+</span></code></pre></div><h3 id='http-request-22'>HTTP Request</h3>
 <p><code>GET https://api.publitas.com/v2/groups/&lt;Group ID&gt;/product_libraries/&lt;Product Library ID&gt;</code></p>
-<h3 id='url-parameters-17'>URL Parameters</h3>
+<h3 id='url-parameters-19'>URL Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -2367,9 +2651,9 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/product_libraries/1"
 <td>The ID of a specific product library</td>
 </tr>
 </tbody></table>
-<h2 id='create-a-product-library'>Create a product library</h2><h3 id='http-request-21'>HTTP Request</h3>
+<h2 id='create-a-product-library'>Create a product library</h2><h3 id='http-request-23'>HTTP Request</h3>
 <p><code>POST https://api.publitas.com/v2/groups/&lt;Group ID&gt;/product_libraries</code></p>
-<h3 id='url-parameters-18'>URL Parameters</h3>
+<h3 id='url-parameters-20'>URL Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -2417,7 +2701,7 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/product_libraries/1"
 </span><span class="p">}</span><span class="w">
 </span></code></pre></div>
 <p>Creating a product library schedules an initial import of its product feed.</p>
-<h3 id='request-body-parameters-7'>Request body parameters</h3>
+<h3 id='request-body-parameters-8'>Request body parameters</h3>
 <p>The following fields need to be sent within a product_library scope (see the right panel for an example):</p>
 
 <table><thead>
@@ -2471,7 +2755,7 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/product_libraries/1"
 <td>ID of the integration instance to back this library, instead of a <code>url</code></td>
 </tr>
 </tbody></table>
-<h3 id='response-codes-5'>Response codes</h3>
+<h3 id='response-codes-8'>Response codes</h3>
 <p>This endpoint returns the <code>201</code> response code on success.</p>
 <h2 id='update-a-product-library'>Update a product library</h2><div class="highlight"><pre class="highlight shell tab-shell"><code><span class="c"># This will update a product library's title and URL.</span>
 curl <span class="s2">"https://api.publitas.com/v2/groups/1/product_libraries/1"</span> <span class="se">\</span>
@@ -2512,9 +2796,9 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/product_libraries/1"
     </span><span class="p">}</span><span class="w">
   </span><span class="p">}</span><span class="w">
 </span><span class="p">}</span><span class="w">
-</span></code></pre></div><h3 id='http-request-22'>HTTP Request</h3>
+</span></code></pre></div><h3 id='http-request-24'>HTTP Request</h3>
 <p><code>PUT https://api.publitas.com/v2/groups/&lt;Group ID&gt;/product_libraries/&lt;Product Library ID&gt;</code></p>
-<h3 id='url-parameters-19'>URL Parameters</h3>
+<h3 id='url-parameters-21'>URL Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -2530,7 +2814,7 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/product_libraries/1"
 <td>The ID of the product library to update</td>
 </tr>
 </tbody></table>
-<h3 id='request-body-parameters-8'>Request body parameters</h3>
+<h3 id='request-body-parameters-9'>Request body parameters</h3>
 <p>The following fields need to be sent within a product_library scope (see the right panel for an example):</p>
 
 <table><thead>
@@ -2586,9 +2870,9 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/product_libraries/1"
 </tbody></table>
 
 <p>Updating <code>url</code> or <code>integration_instance_id</code> schedules a new import of the library.</p>
-<h2 id='delete-a-product-library'>Delete a product library</h2><h3 id='http-request-23'>HTTP Request</h3>
+<h2 id='delete-a-product-library'>Delete a product library</h2><h3 id='http-request-25'>HTTP Request</h3>
 <p><code>DELETE https://api.publitas.com/v2/groups/&lt;Group ID&gt;/product_libraries/&lt;Product Library ID&gt;</code></p>
-<h3 id='url-parameters-20'>URL Parameters</h3>
+<h3 id='url-parameters-22'>URL Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -2606,7 +2890,7 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/product_libraries/1"
 </tbody></table>
 <div class="highlight"><pre class="highlight shell tab-shell"><code>curl <span class="nt">-X</span> DELETE <span class="s2">"https://api.publitas.com/v2/groups/1/product_libraries/1"</span> <span class="se">\</span>
   <span class="nt">-H</span> <span class="s2">"Authorization: ApiKey &lt;api_key&gt;"</span>
-</code></pre></div><h3 id='response-codes-6'>Response codes</h3>
+</code></pre></div><h3 id='response-codes-9'>Response codes</h3>
 <table><thead>
 <tr>
 <th>Code</th>
@@ -2628,9 +2912,9 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/product_libraries/1"
 </tbody></table>
 <h2 id='sync-a-product-library'>Sync a product library</h2>
 <p>Triggers an on-demand import of a product library&#39;s feed. The import runs asynchronously; poll the library&#39;s <code>last_import</code> to track progress.</p>
-<h3 id='http-request-24'>HTTP Request</h3>
+<h3 id='http-request-26'>HTTP Request</h3>
 <p><code>POST https://api.publitas.com/v2/groups/&lt;Group ID&gt;/product_libraries/&lt;Product Library ID&gt;/sync</code></p>
-<h3 id='url-parameters-21'>URL Parameters</h3>
+<h3 id='url-parameters-23'>URL Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -2648,7 +2932,7 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/product_libraries/1"
 </tbody></table>
 <div class="highlight"><pre class="highlight shell tab-shell"><code>curl <span class="nt">-X</span> POST <span class="s2">"https://api.publitas.com/v2/groups/1/product_libraries/1/sync"</span> <span class="se">\</span>
   <span class="nt">-H</span> <span class="s2">"Authorization: ApiKey &lt;api_key&gt;"</span>
-</code></pre></div><h3 id='response-codes-7'>Response codes</h3>
+</code></pre></div><h3 id='response-codes-10'>Response codes</h3>
 <table><thead>
 <tr>
 <th>Code</th>
@@ -2670,9 +2954,9 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/product_libraries/1"
 </tbody></table>
 <h1 id='pages'>Pages</h1><h2 id='add-pages-to-publication'>Add pages to publication</h2>
 <p>Add pages to a publication from a PDF file</p>
-<h3 id='http-request-25'>HTTP Request</h3>
+<h3 id='http-request-27'>HTTP Request</h3>
 <p><code>POST https://api.publitas.com/v2/groups/&lt;Group ID&gt;/publications/&lt;Publication ID&gt;/pages</code></p>
-<h3 id='url-parameters-22'>URL Parameters</h3>
+<h3 id='url-parameters-24'>URL Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -2694,7 +2978,7 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/product_libraries/1"
   <span class="nt">--data</span> <span class="s1">'{
     "source_url": "https://some/file.pdf"
   }'</span>
-</code></pre></div><h3 id='request-body-parameters-9'>Request body parameters</h3>
+</code></pre></div><h3 id='request-body-parameters-10'>Request body parameters</h3>
 <table><thead>
 <tr>
 <th>Name</th>
@@ -2728,13 +3012,13 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/product_libraries/1"
 <td>Hotspot extraction (auto-tagging) settings, see <a href="#extraction-options">extraction options</a> for details</td>
 </tr>
 </tbody></table>
-<h3 id='response-codes-8'>Response codes</h3>
+<h3 id='response-codes-11'>Response codes</h3>
 <p>This endpoint returns the <code>200</code> response code.</p>
 <h2 id='replace-a-publication-page'>Replace a publication page</h2>
 <p>Replace a page in a publication</p>
-<h3 id='http-request-26'>HTTP Request</h3>
+<h3 id='http-request-28'>HTTP Request</h3>
 <p><code>PUT https://api.publitas.com/v2/groups/&lt;Group ID&gt;/publications/&lt;Publication ID&gt;/pages/&lt;Page Number&gt;</code></p>
-<h3 id='url-parameters-23'>URL Parameters</h3>
+<h3 id='url-parameters-25'>URL Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -2763,7 +3047,7 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/product_libraries/1"
       "source_url": "https://some/file.pdf"
     }
   }'</span>
-</code></pre></div><h3 id='request-body-parameters-10'>Request body parameters</h3>
+</code></pre></div><h3 id='request-body-parameters-11'>Request body parameters</h3>
 <p>The following fields need to be sent within a page scope (see the right panel for an example):</p>
 
 <table><thead>
@@ -2799,14 +3083,14 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/product_libraries/1"
 <td>Remove existing hotspots on the specified page (based on page number parameter)</td>
 </tr>
 </tbody></table>
-<h3 id='response-codes-9'>Response codes</h3>
+<h3 id='response-codes-12'>Response codes</h3>
 <p>This endpoint returns the <code>200</code> response code.</p>
-<h2 id='remove-a-publication-page'>Remove a publication page</h2><h3 id='http-request-27'>HTTP Request</h3>
+<h2 id='remove-a-publication-page'>Remove a publication page</h2><h3 id='http-request-29'>HTTP Request</h3>
 <p><code>DELETE https://api.publitas.com/v2/groups/&lt;Group ID&gt;/publications/&lt;Publication ID&gt;/pages/&lt;Page Number&gt;</code></p>
 <div class="highlight"><pre class="highlight shell tab-shell"><code>curl <span class="s2">"https://api.publitas.com/v2/groups/1/publications/222/pages/1"</span> <span class="se">\</span>
   <span class="nt">-H</span> <span class="s2">"Authorization: ApiKey &lt;api_key&gt;"</span> <span class="se">\</span>
   <span class="nt">-X</span> DELETE
-</code></pre></div><h3 id='url-parameters-24'>URL Parameters</h3>
+</code></pre></div><h3 id='url-parameters-26'>URL Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -2826,7 +3110,7 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/product_libraries/1"
 <td>The number of the page to be removed in the publication</td>
 </tr>
 </tbody></table>
-<h3 id='response-codes-10'>Response codes</h3>
+<h3 id='response-codes-13'>Response codes</h3>
 <p>This endpoint returns the <code>200</code> response code.</p>
 <h1 id='product-feeds'>Product Feeds</h1><h2 id='list-recent-product-feeds'>List recent product feeds</h2>
 <p>Lists last 5 product feed imports</p>
@@ -2879,9 +3163,9 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/product_libraries/1"
     </span><span class="p">}</span><span class="w">
   </span><span class="p">]</span><span class="w">
 </span><span class="p">}</span><span class="w">
-</span></code></pre></div><h3 id='http-request-28'>HTTP Request</h3>
+</span></code></pre></div><h3 id='http-request-30'>HTTP Request</h3>
 <p><code>GET https://api.publitas.com/v2/groups/&lt;Group ID&gt;/product_feeds</code></p>
-<h3 id='url-parameters-25'>URL Parameters</h3>
+<h3 id='url-parameters-27'>URL Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -2893,7 +3177,7 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/product_libraries/1"
 <td>The ID of a specific group</td>
 </tr>
 </tbody></table>
-<h2 id='create-a-product-feed'>Create a product feed</h2><h3 id='http-request-29'>HTTP Request</h3>
+<h2 id='create-a-product-feed'>Create a product feed</h2><h3 id='http-request-31'>HTTP Request</h3>
 <p><code>POST https://api.publitas.com/v2/groups/&lt;Group ID&gt;/product_feeds</code></p>
 <div class="highlight"><pre class="highlight shell tab-shell"><code>curl <span class="s1">'http://api.publitas.com/v2/groups/1/product_feeds'</span> <span class="se">\</span>
   <span class="nt">-H</span> <span class="s1">'Authorization: ApiKey &lt;api_key&gt;'</span> <span class="se">\</span>
@@ -2917,7 +3201,7 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/product_libraries/1"
     </span><span class="nl">"failed_count"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">
   </span><span class="p">}</span><span class="w">
 </span><span class="p">}</span><span class="w">
-</span></code></pre></div><h3 id='url-parameters-26'>URL Parameters</h3>
+</span></code></pre></div><h3 id='url-parameters-28'>URL Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -2929,7 +3213,7 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/product_libraries/1"
 <td>The ID of a specific group</td>
 </tr>
 </tbody></table>
-<h3 id='request-body-parameters-11'>Request body parameters</h3>
+<h3 id='request-body-parameters-12'>Request body parameters</h3>
 <p>The following fields need to be sent within a product feed scope (see the right panel for an example):</p>
 
 <table><thead>
@@ -2947,7 +3231,7 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/product_libraries/1"
 <td>URL of the feed file to upload. HTTP, HTTPS, FTP and SFTP are accepted, and it needs to be a publicly accessible file</td>
 </tr>
 </tbody></table>
-<h3 id='response-codes-11'>Response codes</h3>
+<h3 id='response-codes-14'>Response codes</h3>
 <table><thead>
 <tr>
 <th>Code</th>
@@ -2985,9 +3269,9 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/product_libraries/1"
     </span><span class="nl">"failed_count"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">
   </span><span class="p">}</span><span class="w">
 </span><span class="p">}</span><span class="w">
-</span></code></pre></div><h3 id='http-request-30'>HTTP Request</h3>
+</span></code></pre></div><h3 id='http-request-32'>HTTP Request</h3>
 <p><code>GET https://api.publitas.com/v2/groups/&lt;Group ID&gt;/product_feeds/&lt;Product Feed ID&gt;</code></p>
-<h3 id='url-parameters-27'>URL Parameters</h3>
+<h3 id='url-parameters-29'>URL Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -3003,7 +3287,7 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/product_libraries/1"
 <td>The ID of the product feed import to retrieve</td>
 </tr>
 </tbody></table>
-<h3 id='response-codes-12'>Response codes</h3>
+<h3 id='response-codes-15'>Response codes</h3>
 <table><thead>
 <tr>
 <th>Code</th>
@@ -3025,7 +3309,7 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/product_libraries/1"
 </tbody></table>
 <h2 id='update-a-product-feed'>Update a product feed</h2>
 <p>Changes the group&#39;s product feed URL and schedules a new import. A successful update creates a new import record with a new ID.</p>
-<h3 id='http-request-31'>HTTP Request</h3>
+<h3 id='http-request-33'>HTTP Request</h3>
 <p><code>PATCH https://api.publitas.com/v2/groups/&lt;Group ID&gt;/product_feeds/&lt;Product Feed ID&gt;</code></p>
 <div class="highlight"><pre class="highlight shell tab-shell"><code>curl <span class="s2">"https://api.publitas.com/v2/groups/1/product_feeds/28"</span> <span class="se">\</span>
   <span class="nt">-H</span> <span class="s2">"Authorization: ApiKey &lt;api_key&gt;"</span> <span class="se">\</span>
@@ -3050,7 +3334,7 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/product_libraries/1"
     </span><span class="nl">"failed_count"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="w">
   </span><span class="p">}</span><span class="w">
 </span><span class="p">}</span><span class="w">
-</span></code></pre></div><h3 id='url-parameters-28'>URL Parameters</h3>
+</span></code></pre></div><h3 id='url-parameters-30'>URL Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -3066,7 +3350,7 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/product_libraries/1"
 <td>The ID of an existing product feed import</td>
 </tr>
 </tbody></table>
-<h3 id='request-body-parameters-12'>Request body parameters</h3>
+<h3 id='request-body-parameters-13'>Request body parameters</h3>
 <p>The following fields need to be sent within a product feed scope (see the right panel for an example):</p>
 
 <table><thead>
@@ -3084,7 +3368,7 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/product_libraries/1"
 <td>URL of the feed file to upload. HTTP, HTTPS, FTP and SFTP are accepted, and it needs to be a publicly accessible file</td>
 </tr>
 </tbody></table>
-<h3 id='response-codes-13'>Response codes</h3>
+<h3 id='response-codes-16'>Response codes</h3>
 <table><thead>
 <tr>
 <th>Code</th>
@@ -3114,12 +3398,12 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/product_libraries/1"
 </tbody></table>
 <h2 id='delete-a-product-feed'>Delete a product feed</h2>
 <p>Clears the group&#39;s product feed configuration, removes all import records, and enqueues a cleanup of the group&#39;s products.</p>
-<h3 id='http-request-32'>HTTP Request</h3>
+<h3 id='http-request-34'>HTTP Request</h3>
 <p><code>DELETE https://api.publitas.com/v2/groups/&lt;Group ID&gt;/product_feeds/&lt;Product Feed ID&gt;</code></p>
 <div class="highlight"><pre class="highlight shell tab-shell"><code>curl <span class="s2">"https://api.publitas.com/v2/groups/1/product_feeds/28"</span> <span class="se">\</span>
   <span class="nt">-H</span> <span class="s2">"Authorization: ApiKey &lt;api_key&gt;"</span> <span class="se">\</span>
   <span class="nt">-X</span> DELETE
-</code></pre></div><h3 id='url-parameters-29'>URL Parameters</h3>
+</code></pre></div><h3 id='url-parameters-31'>URL Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -3135,7 +3419,7 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/product_libraries/1"
 <td>The ID of an existing product feed import</td>
 </tr>
 </tbody></table>
-<h3 id='response-codes-14'>Response codes</h3>
+<h3 id='response-codes-17'>Response codes</h3>
 <table><thead>
 <tr>
 <th>Code</th>
@@ -3224,7 +3508,7 @@ curl <span class="s2">"https://api.publitas.com/v2/groups/1/product_libraries/1"
     </span><span class="p">}</span><span class="w">
   </span><span class="p">]</span><span class="w">
 </span><span class="p">}</span><span class="w">
-</span></code></pre></div><h3 id='url-parameters-30'>URL Parameters</h3>
+</span></code></pre></div><h3 id='url-parameters-32'>URL Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -3365,9 +3649,9 @@ curl <span class="nt">-H</span> <span class="s2">"Authorization: ApiKey &lt;api_
     </span><span class="nl">"extraction_options"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="w">
   </span><span class="p">}</span><span class="w">
 </span><span class="p">}</span><span class="w">
-</span></code></pre></div><h3 id='http-request-33'>HTTP Request</h3>
+</span></code></pre></div><h3 id='http-request-35'>HTTP Request</h3>
 <p><code>GET https://api.publitas.com/v2/groups/&lt;Group ID&gt;/publications/&lt;Publication ID&gt;</code></p>
-<h3 id='url-parameters-31'>URL Parameters</h3>
+<h3 id='url-parameters-33'>URL Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -3385,6 +3669,277 @@ curl <span class="nt">-H</span> <span class="s2">"Authorization: ApiKey &lt;api_
 <tr>
 <td>Conversion ID</td>
 <td>The ID of a specific conversion</td>
+</tr>
+</tbody></table>
+<h1 id='background-tasks'>Background Tasks</h1>
+<p>Some operations run asynchronously and return a background task that you can poll. The API exposes tasks of type <code>apply_to_variants</code>, created by <a href="#apply-changes-to-variants">Apply changes to variants</a>.</p>
+<h2 id='list-background-tasks-of-a-publication'>List background tasks of a publication</h2><div class="highlight"><pre class="highlight shell tab-shell"><code><span class="c"># This will retrieve the apply tasks of publication 222, newest first.</span>
+curl <span class="s2">"https://api.publitas.com/v2/groups/1/publications/222/background_tasks?type=apply_to_variants"</span> <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s2">"Authorization: ApiKey &lt;api_key&gt;"</span>
+</code></pre></div>
+<blockquote>
+<p>The above command returns JSON structured like this:</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"background_tasks"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">161</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"publication_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">222</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"apply_to_variants"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"finished"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"progress"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"total"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nl">"processed"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nl">"finished"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nl">"failed"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">},</span><span class="w">
+      </span><span class="nl">"result"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"failed_variant_ids"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span><span class="w"> </span><span class="nl">"unchanged_variant_ids"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">224</span><span class="p">]</span><span class="w"> </span><span class="p">},</span><span class="w">
+      </span><span class="nl">"error_message"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-07T10:20:41.112+01:00"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-07T10:20:43.908+01:00"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">160</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"publication_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">222</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"apply_to_variants"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"failed"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"progress"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"total"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nl">"processed"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nl">"finished"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nl">"failed"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">},</span><span class="w">
+      </span><span class="nl">"result"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"failed_variant_ids"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span><span class="w"> </span><span class="nl">"unchanged_variant_ids"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span><span class="w"> </span><span class="p">},</span><span class="w">
+      </span><span class="nl">"error_message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Another apply to the variants is still running"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-07T10:15:03.075+01:00"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-07T10:15:03.412+01:00"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div>
+<p>Tasks are returned newest first. See the <a href="#understanding-pagination">Pagination</a> section for pagination parameters and headers. Read-only API keys can read background tasks.</p>
+<h3 id='http-request-36'>HTTP Request</h3>
+<p><code>GET https://api.publitas.com/v2/groups/&lt;Group ID&gt;/publications/&lt;Publication ID&gt;/background_tasks</code></p>
+<h3 id='url-parameters-34'>URL Parameters</h3>
+<table><thead>
+<tr>
+<th>Parameter</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>Group ID</td>
+<td>The ID of a specific group</td>
+</tr>
+<tr>
+<td>Publication ID</td>
+<td>The ID of a specific publication</td>
+</tr>
+</tbody></table>
+<h3 id='query-parameters-6'>Query Parameters</h3>
+<table><thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>type</td>
+<td>String</td>
+<td>Return only tasks of this type. <code>apply_to_variants</code> is the only supported value; any other value is a 422</td>
+</tr>
+</tbody></table>
+
+<p>The JSON response returns a list of background tasks with the following attributes:</p>
+
+<table><thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>id</td>
+<td>Integer</td>
+<td>Background task ID</td>
+</tr>
+<tr>
+<td>publication_id</td>
+<td>Integer</td>
+<td>ID of the publication the task belongs to</td>
+</tr>
+<tr>
+<td>type</td>
+<td>String</td>
+<td>The task type (<code>apply_to_variants</code>)</td>
+</tr>
+<tr>
+<td>state</td>
+<td>String</td>
+<td>The task state (see table below for a better description)</td>
+</tr>
+<tr>
+<td>progress</td>
+<td>Object</td>
+<td>How far the task got (see object structure below)</td>
+</tr>
+<tr>
+<td>result</td>
+<td>Object</td>
+<td>The outcome of the task; its keys depend on <code>type</code> (see object structure below)</td>
+</tr>
+<tr>
+<td>error_message</td>
+<td>String</td>
+<td>Why the task failed when <code>state</code> is <code>failed</code>, <code>null</code> otherwise</td>
+</tr>
+<tr>
+<td>created_at</td>
+<td>DateTime</td>
+<td>Time at which the task was created</td>
+</tr>
+<tr>
+<td>updated_at</td>
+<td>DateTime</td>
+<td>Time of the last progress update</td>
+</tr>
+</tbody></table>
+
+<p>The <code>state</code> field can have one of the following values:</p>
+
+<table><thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>new</td>
+<td>Task waiting to be picked up</td>
+</tr>
+<tr>
+<td>running</td>
+<td>Task being processed</td>
+</tr>
+<tr>
+<td>finished</td>
+<td>Task completed; check <code>result</code> for the outcome</td>
+</tr>
+<tr>
+<td>failed</td>
+<td>Task failed; see <code>error_message</code></td>
+</tr>
+<tr>
+<td>canceled</td>
+<td>Task canceled</td>
+</tr>
+<tr>
+<td>retrying</td>
+<td>Task waiting to be retried after a failure</td>
+</tr>
+</tbody></table>
+
+<p>The <code>progress</code> object has the following attributes, all <code>0</code> until the task starts running:</p>
+
+<table><thead>
+<tr>
+<th>Value</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>total</td>
+<td>Integer</td>
+<td>Number of items the task has to process</td>
+</tr>
+<tr>
+<td>processed</td>
+<td>Integer</td>
+<td>Items processed so far, finished or failed</td>
+</tr>
+<tr>
+<td>finished</td>
+<td>Integer</td>
+<td>Items processed without error</td>
+</tr>
+<tr>
+<td>failed</td>
+<td>Integer</td>
+<td>Items that could not be processed</td>
+</tr>
+</tbody></table>
+
+<p>For <code>apply_to_variants</code> tasks an item is a variant and the <code>result</code> object has the following attributes:</p>
+
+<table><thead>
+<tr>
+<th>Value</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>failed_variant_ids</td>
+<td>Array</td>
+<td>IDs of the variants the apply could not update. The next apply retries them</td>
+</tr>
+<tr>
+<td>unchanged_variant_ids</td>
+<td>Array</td>
+<td>IDs of the variants that had nothing new to receive</td>
+</tr>
+</tbody></table>
+
+<p>The number of variants that received changes is <code>progress.finished</code> minus the length of <code>unchanged_variant_ids</code>.</p>
+<h2 id='get-a-specific-background-task'>Get a specific background task</h2><div class="highlight"><pre class="highlight shell tab-shell"><code><span class="c"># This endpoint retrieves a specific background task of a publication.</span>
+curl <span class="s2">"https://api.publitas.com/v2/groups/1/publications/222/background_tasks/161"</span> <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s2">"Authorization: ApiKey &lt;api_key&gt;"</span>
+</code></pre></div>
+<blockquote>
+<p>The above command returns JSON structured like this:</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"background_task"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">161</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"publication_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">222</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"apply_to_variants"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"finished"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"progress"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"total"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nl">"processed"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nl">"finished"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nl">"failed"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="nl">"result"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"failed_variant_ids"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span><span class="w"> </span><span class="nl">"unchanged_variant_ids"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">224</span><span class="p">]</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="nl">"error_message"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"created_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-07T10:20:41.112+01:00"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"updated_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-07T10:20:43.908+01:00"</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div><h3 id='http-request-37'>HTTP Request</h3>
+<p><code>GET https://api.publitas.com/v2/groups/&lt;Group ID&gt;/publications/&lt;Publication ID&gt;/background_tasks/&lt;Background Task ID&gt;</code></p>
+<h3 id='url-parameters-35'>URL Parameters</h3>
+<table><thead>
+<tr>
+<th>Parameter</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>Group ID</td>
+<td>The ID of a specific group</td>
+</tr>
+<tr>
+<td>Publication ID</td>
+<td>The ID of a specific publication</td>
+</tr>
+<tr>
+<td>Background Task ID</td>
+<td>The ID of a specific background task</td>
+</tr>
+</tbody></table>
+<h3 id='response-codes-18'>Response codes</h3>
+<table><thead>
+<tr>
+<th>Code</th>
+<th>Description</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>200</td>
+<td>OK - The task is returned</td>
+</tr>
+<tr>
+<td>404</td>
+<td>Not Found - The task does not exist, belongs to another publication, or is of a type the API does not expose</td>
 </tr>
 </tbody></table>
 <h1 id='languages'>Languages</h1>
@@ -3563,9 +4118,9 @@ curl <span class="nt">-H</span> <span class="s2">"Authorization: ApiKey &lt;api_
 </span><span class="p">}</span><span class="w">
 </span></code></pre></div>
 <p>Use a spread&#39;s <code>id</code> to <a href="#list-all-hotspots-of-a-spread">list its hotspots</a>.</p>
-<h3 id='http-request-34'>HTTP Request</h3>
+<h3 id='http-request-38'>HTTP Request</h3>
 <p><code>GET https://api.publitas.com/v2/publications/&lt;Publication ID&gt;/spreads</code></p>
-<h3 id='url-parameters-32'>URL Parameters</h3>
+<h3 id='url-parameters-36'>URL Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -3638,9 +4193,9 @@ curl <span class="nt">-H</span> <span class="s2">"Authorization: ApiKey &lt;api_
     </span><span class="p">}</span><span class="w">
   </span><span class="p">]</span><span class="w">
 </span><span class="p">}</span><span class="w">
-</span></code></pre></div><h3 id='http-request-35'>HTTP Request</h3>
+</span></code></pre></div><h3 id='http-request-39'>HTTP Request</h3>
 <p><code>GET https://api.publitas.com/v2/spreads/&lt;Spread ID&gt;/hotspots</code></p>
-<h3 id='url-parameters-33'>URL Parameters</h3>
+<h3 id='url-parameters-37'>URL Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -4045,9 +4600,9 @@ curl <span class="nt">-H</span> <span class="s2">"Authorization: ApiKey &lt;api_
     </span><span class="nl">"popup_max_height"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="w">
   </span><span class="p">}</span><span class="w">
 </span><span class="p">}</span><span class="w">
-</span></code></pre></div><h3 id='http-request-36'>HTTP Request</h3>
+</span></code></pre></div><h3 id='http-request-40'>HTTP Request</h3>
 <p><code>GET https://api.publitas.com/v2/spreads/&lt;Spread ID&gt;/hotspots/&lt;Hotspot ID&gt;</code></p>
-<h3 id='url-parameters-34'>URL Parameters</h3>
+<h3 id='url-parameters-38'>URL Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -4105,9 +4660,9 @@ curl <span class="nt">-H</span> <span class="s2">"Authorization: ApiKey &lt;api_
     </span><span class="nl">"popup_max_height"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="w">
   </span><span class="p">}</span><span class="w">
 </span><span class="p">}</span><span class="w">
-</span></code></pre></div><h3 id='http-request-37'>HTTP Request</h3>
+</span></code></pre></div><h3 id='http-request-41'>HTTP Request</h3>
 <p><code>POST https://api.publitas.com/v2/spreads/&lt;Spread ID&gt;/hotspots</code></p>
-<h3 id='url-parameters-35'>URL Parameters</h3>
+<h3 id='url-parameters-39'>URL Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -4119,7 +4674,7 @@ curl <span class="nt">-H</span> <span class="s2">"Authorization: ApiKey &lt;api_
 <td>The ID of a specific spread</td>
 </tr>
 </tbody></table>
-<h3 id='request-body-parameters-13'>Request body parameters</h3>
+<h3 id='request-body-parameters-14'>Request body parameters</h3>
 <p><strong>Core fields (all types)</strong></p>
 
 <table><thead>
@@ -4359,7 +4914,7 @@ curl <span class="nt">-H</span> <span class="s2">"Authorization: ApiKey &lt;api_
 <td>Opacity (0–1)</td>
 </tr>
 </tbody></table>
-<h3 id='response-codes-15'>Response codes</h3>
+<h3 id='response-codes-19'>Response codes</h3>
 <table><thead>
 <tr>
 <th>Code</th>
@@ -4415,9 +4970,9 @@ curl <span class="nt">-H</span> <span class="s2">"Authorization: ApiKey &lt;api_
 <p>Update the metadata of an existing hotspot in place. This is a <strong>partial update</strong>: only the fields
 you send are changed, and any field you omit keeps its current value. The hotspot <code>type</code> is
 immutable and cannot be changed.</p>
-<h3 id='http-request-38'>HTTP Request</h3>
+<h3 id='http-request-42'>HTTP Request</h3>
 <p><code>PATCH https://api.publitas.com/v2/spreads/&lt;Spread ID&gt;/hotspots/&lt;Hotspot ID&gt;</code></p>
-<h3 id='url-parameters-36'>URL Parameters</h3>
+<h3 id='url-parameters-40'>URL Parameters</h3>
 <table><thead>
 <tr>
 <th>Parameter</th>
@@ -4433,7 +4988,7 @@ immutable and cannot be changed.</p>
 <td>The ID of a specific hotspot</td>
 </tr>
 </tbody></table>
-<h3 id='request-body-parameters-14'>Request body parameters</h3>
+<h3 id='request-body-parameters-15'>Request body parameters</h3>
 <p>All fields are optional — send only the ones you want to change. Coordinates (<code>top</code>, <code>left</code>,
 <code>width</code>, <code>height</code>) are accepted as fractions of the spread size (0–1); any coordinate you omit is
 preserved. The <code>type</code> field is not accepted.</p>
@@ -4686,7 +5241,7 @@ preserved. The <code>type</code> field is not accepted.</p>
 
 <p>Fields that require an account feature that is not enabled are silently ignored rather than
 rejected. A request whose body contains no recognized hotspot attribute returns <code>422</code>.</p>
-<h3 id='response-codes-16'>Response codes</h3>
+<h3 id='response-codes-20'>Response codes</h3>
 <table><thead>
 <tr>
 <th>Code</th>
@@ -4743,6 +5298,14 @@ rejected. A request whose body contains no recognized hotspot attribute returns 
 <tr>
 <td>406</td>
 <td>Not Acceptable -- You requested a format that isn&#39;t json</td>
+</tr>
+<tr>
+<td>409</td>
+<td>Conflict -- The request clashes with the current state of the resource, for example a task of the same kind is still running</td>
+</tr>
+<tr>
+<td>412</td>
+<td>Precondition Failed -- A required parameter is missing from the request</td>
 </tr>
 <tr>
 <td>418</td>
