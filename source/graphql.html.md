@@ -1158,6 +1158,21 @@ A product from a hotspot
 <td></td>
 </tr>
 <tr>
+<td colspan="2" valign="top"><strong id="product.basemeasurequantity">baseMeasureQuantity</strong></td>
+<td valign="top"><a href="#float">Float</a></td>
+<td></td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="product.basemeasureunit">baseMeasureUnit</strong></td>
+<td valign="top"><a href="#string">String</a></td>
+<td></td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="product.basepriceperunit">basePricePerUnit</strong></td>
+<td valign="top"><a href="#float">Float</a></td>
+<td></td>
+</tr>
+<tr>
 <td colspan="2" valign="top"><strong id="product.brand">brand</strong></td>
 <td valign="top"><a href="#string">String</a></td>
 <td></td>
@@ -1562,6 +1577,15 @@ The group's URL slug. Consists of lowercase letters, numbers, hyphens, and under
 <td></td>
 </tr>
 <tr>
+<td colspan="2" valign="top"><strong id="publication.masterpublicationid">masterPublicationId</strong></td>
+<td valign="top"><a href="#id">ID</a></td>
+<td>
+
+The publication this one is a variant of, when it is one
+
+</td>
+</tr>
+<tr>
 <td colspan="2" valign="top"><strong id="publication.offlineat">offlineAt</strong></td>
 <td valign="top"><a href="#iso8601datetime">ISO8601DateTime</a></td>
 <td></td>
@@ -1660,6 +1684,15 @@ Returns the last _n_ elements from the list.
 <td valign="top"><a href="#iso8601date">ISO8601Date</a></td>
 <td></td>
 </tr>
+<tr>
+<td colspan="2" valign="top"><strong id="publication.variantcount">variantCount</strong></td>
+<td valign="top"><a href="#int">Int</a>!</td>
+<td>
+
+How many live variants this publication has, listed here or not
+
+</td>
+</tr>
 </tbody>
 </table>
 
@@ -1710,6 +1743,15 @@ The group's URL slug. Consists of lowercase letters, numbers, hyphens, and under
 <td></td>
 </tr>
 <tr>
+<td colspan="2" valign="top"><strong id="publicationlistitem.masterpublicationid">masterPublicationId</strong></td>
+<td valign="top"><a href="#id">ID</a></td>
+<td>
+
+The publication this one is a variant of, when it is one
+
+</td>
+</tr>
+<tr>
 <td colspan="2" valign="top"><strong id="publicationlistitem.onlineat">onlineAt</strong></td>
 <td valign="top"><a href="#iso8601datetime">ISO8601DateTime</a></td>
 <td></td>
@@ -1742,6 +1784,15 @@ The publication's URL slug. Consists of lowercase letters, numbers, hyphens, and
 <td colspan="2" valign="top"><strong id="publicationlistitem.validfrom">validFrom</strong></td>
 <td valign="top"><a href="#iso8601date">ISO8601Date</a></td>
 <td></td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><strong id="publicationlistitem.variantcount">variantCount</strong></td>
+<td valign="top"><a href="#int">Int</a>!</td>
+<td>
+
+How many live variants this publication has, listed here or not
+
+</td>
 </tr>
 </tbody>
 </table>
@@ -1944,6 +1995,15 @@ A slideshow item from a slideshow hotspot
 <td colspan="2" align="right" valign="top">types</td>
 <td valign="top">[<a href="#hotspotcategory">HotspotCategory</a>!]</td>
 <td></td>
+</tr>
+<tr>
+<td colspan="2" align="right" valign="top">options</td>
+<td valign="top">[<a href="#hotspotoptions">HotspotOptions</a>!]</td>
+<td>
+
+Options that narrow the hotspots returned. Leave empty to get every hotspot.
+
+</td>
 </tr>
 <tr>
 <td colspan="2" valign="top"><strong id="spread.id">id</strong></td>
@@ -2250,6 +2310,29 @@ A populated place without an official boundary, such as a village or hamlet
 <tr>
 <td valign="top"><strong>SLIDESHOW</strong></td>
 <td></td>
+</tr>
+</tbody>
+</table>
+
+### HotspotOptions
+
+Options that narrow the hotspots returned for a spread.
+
+<table>
+<thead>
+<tr>
+<th align="left">Value</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td valign="top"><strong>EXCLUDE_EMBEDDED_IMAGES</strong></td>
+<td>
+
+Leaves out non-GIF image hotspots in Embed or Interactive embed mode.
+
+</td>
 </tr>
 </tbody>
 </table>

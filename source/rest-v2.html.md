@@ -144,7 +144,10 @@ curl https://api.publitas.com/v2/groups/1/publications \
       "override_mobile_layout": false,
       "content_goal": null,
       "content_goal_other": null,
-      "format_type": null
+      "format_type": null,
+      "master_publication_id": null,
+      "publication_variant_count": 0,
+      "cloning": false
     },
     {
       "id": 2,
@@ -177,7 +180,10 @@ curl https://api.publitas.com/v2/groups/1/publications \
       "override_mobile_layout": false,
       "content_goal": null,
       "content_goal_other": null,
-      "format_type": null
+      "format_type": null,
+      "master_publication_id": null,
+      "publication_variant_count": 0,
+      "cloning": false
     }
   ]
 }
@@ -232,6 +238,9 @@ The JSON response returns a list of publications with the following attributes:
 | content_goal        | String   | The content goal of the publication                                                                    |
 | content_goal_other  | String   | Custom content goal description (when content_goal is "other")                                         |
 | format_type         | String   | The format type of the publication                                                                     |
+| master_publication_id | Integer | ID of the publication this one is a variant of, or `null` when it is not a variant                    |
+| publication_variant_count | Integer | Number of live variants created from this publication. Archived variants are not counted          |
+| cloning             | Boolean  | `true` while a variant created in its master's group is still being copied; wait for `false` before applying changes to it |
 
 The `state` field can have one of the following values:
 
@@ -299,7 +308,10 @@ curl "https://api.publitas.com/v2/groups/1/publications/222" \
       "override_mobile_layout": false,
       "content_goal": null,
       "content_goal_other": null,
-      "format_type": null
+      "format_type": null,
+      "master_publication_id": null,
+      "publication_variant_count": 0,
+      "cloning": false
     }
   ]
 }
@@ -315,6 +327,12 @@ curl "https://api.publitas.com/v2/groups/1/publications/222" \
 | -------------- | -------------------------------- |
 | Group ID       | The ID of a specific group       |
 | Publication ID | The ID of a specific publication |
+
+### Query Parameters
+
+| Parameter            | Type    | Description                                                                                                                                                                                                                                                              |
+| -------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| show_variant_details | Boolean | When `true`, the response also carries `pending_variant_changes`: `true` when the publication is a master with changes not yet applied to its variants, `false` when its variants are up to date, `null` when it has no variants. Computing it reads the publication content, so request it only when you need it |
 
 ## Create a publication
 
@@ -359,7 +377,10 @@ curl "https://api.publitas.com/v2/groups/1/publications" \
     "override_mobile_layout": false,
     "content_goal": null,
     "content_goal_other": null,
-    "format_type": null
+    "format_type": null,
+    "master_publication_id": null,
+    "publication_variant_count": 0,
+    "cloning": false
   }
 }
 ```
@@ -467,7 +488,10 @@ curl "https://api.publitas.com/v2/groups/1/publications/3" \
     "override_mobile_layout": false,
     "content_goal": null,
     "content_goal_other": null,
-    "format_type": null
+    "format_type": null,
+    "master_publication_id": null,
+    "publication_variant_count": 0,
+    "cloning": false
   }
 }
 ```
@@ -557,7 +581,10 @@ curl "https://api.publitas.com/v2/groups/1/publications/222/online" \
       "override_mobile_layout": false,
       "content_goal": null,
       "content_goal_other": null,
-      "format_type": null
+      "format_type": null,
+      "master_publication_id": null,
+      "publication_variant_count": 0,
+      "cloning": false
     }
   ]
 }
@@ -619,7 +646,10 @@ curl "https://api.publitas.com/v2/groups/1/publications/222/offline" \
       "override_mobile_layout": false,
       "content_goal": null,
       "content_goal_other": null,
-      "format_type": null
+      "format_type": null,
+      "master_publication_id": null,
+      "publication_variant_count": 0,
+      "cloning": false
     }
   ]
 }
@@ -676,7 +706,10 @@ curl "https://api.publitas.com/v2/groups/1/publications/222/unlisted" \
       "override_mobile_layout": false,
       "content_goal": null,
       "content_goal_other": null,
-      "format_type": null
+      "format_type": null,
+      "master_publication_id": null,
+      "publication_variant_count": 0,
+      "cloning": false
     }
   ]
 }
@@ -716,6 +749,150 @@ curl "https://api.publitas.com/v2/groups/1/publications/222" \
 | -------------- | -------------------------------- |
 | Group ID       | The ID of a specific group       |
 | Publication ID | The ID of a specific publication |
+
+### Response codes
+
+| Code | Description                                                                                            |
+| ---- | ------------------------------------------------------------------------------------------------------ |
+| 204  | No Content - Publication archived                                                                      |
+| 404  | Not Found - Publication does not exist                                                                 |
+| 422  | Unprocessable Entity - The publication has variants. Archive its variants before archiving the master |
+
+## Create a variant
+
+```shell
+# This will create a variant of publication 222 in group 2, titled "Spring 2014 Nord" and filed in collection 5.
+curl "https://api.publitas.com/v2/groups/1/publications/222/variants" \
+  -H "Authorization: ApiKey <api_key>" \
+  -H "Content-Type: application/json" \
+  --data '{"variant": {"group_id": 2, "title": "Spring 2014 Nord", "collection_id": 5}}'
+```
+
+> The above command returns JSON structured like this:
+
+```json
+{
+  "publication": {
+    "id": 223,
+    "title": "Spring 2014 Nord",
+    "browser_title": "Browser Spring 2014",
+    "description": "Spring 2014 description",
+    "slug": "spring-2014-nord",
+    "url": "https://api.publitas.com/v2/groups/2/publications/223",
+    "cover_url": "https://view.publitas.com/2/223/pages/fb7be8c8211c15f3b5aa6e7527fe6fe2efb4f60c-at800.jpg",
+    "page_count": 52,
+    "pdf_download_url": "https://view.publitas.com/2/223/pdfs/ba113516-f927-4f81-a814-68d050d8fb85.pdf?response-content-disposition=attachment%3B+filename%2A%3DUTF-8%27%27Browser%2520Spring%25202014.pdf",
+    "state": "offline",
+    "online_at": null,
+    "offline_at": null,
+    "schedule_online_at": null,
+    "schedule_offline_at": null,
+    "public_url": "https://view.publitas.com/nord-group/spring-2014-nord",
+    "metatag_ids": [],
+    "valid_from": null,
+    "collection_id": 5,
+    "disable_seo": true,
+    "language": "en",
+    "secured": false,
+    "show_related_publications": false,
+    "auto_related_publications": false,
+    "test": false,
+    "custom_header": null,
+    "force_single_page_on_mobile": false,
+    "mobile_vertical_scroll": false,
+    "override_mobile_layout": false,
+    "content_goal": null,
+    "content_goal_other": null,
+    "format_type": null,
+    "master_publication_id": 222,
+    "publication_variant_count": 0,
+    "cloning": false
+  }
+}
+```
+
+A variant is a copy of a publication, its master, that stays linked to it. Changes made to the master can later be pushed to every variant with [Apply changes to variants](#apply-changes-to-variants), while each variant keeps the local edits made on it. The variant is created offline with the master's pages and hotspots, in the master's group or in any other group your API key can manage. Requires the master-variant publications feature to be enabled on the account.
+
+### HTTP Request
+
+`POST https://api.publitas.com/v2/groups/<Group ID>/publications/<Publication ID>/variants`
+
+### URL Parameters
+
+| Parameter      | Description                                  |
+| -------------- | -------------------------------------------- |
+| Group ID       | The ID of the master's group                 |
+| Publication ID | The ID of the publication to use as a master |
+
+### Request body parameters
+
+The following fields need to be sent within a variant scope (see the right panel for an example):
+
+| Name          | Type    | Required | Description                                                                                          |
+| ------------- | ------- | -------- | ---------------------------------------------------------------------------------------------------- |
+| group_id      | Integer | Yes      | The group to create the variant in. The master's own group or another group your API key can manage |
+| title         | String  | Yes      | The title of the variant                                                                             |
+| collection_id | Integer | No       | A collection of the target group to file the variant in                                              |
+
+### Response codes
+
+| Code | Description                                                                                                                                                                                                                          |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 201  | Created - The variant is returned in the publication payload, with `master_publication_id` set. When it is created in the master's own group the copy finishes in the background and `cloning` reads `true` until it is done        |
+| 403  | Forbidden - Read-only API key                                                                                                                                                                                                        |
+| 404  | Not Found - The master, the target group or the collection is not accessible with this API key                                                                                                                                       |
+| 412  | Precondition Failed - `group_id` or `title` is missing                                                                                                                                                                               |
+| 422  | Unprocessable Entity - The feature is not enabled on the account, or the publication cannot become a master: it is itself a variant, it is still converting, or it uses adaptive content or a constrained layout. Nothing is created |
+
+## Apply changes to variants
+
+```shell
+# This will apply the changes made to publication 222 since the previous apply to all of its variants.
+curl "https://api.publitas.com/v2/groups/1/publications/222/apply_to_variants" \
+  -H "Authorization: ApiKey <api_key>" \
+  -X POST
+```
+
+> The above command returns a 202 with the background task that performs the apply:
+
+```json
+{
+  "background_task": {
+    "id": 160,
+    "publication_id": 222,
+    "type": "apply_to_variants",
+    "state": "new",
+    "progress": { "total": 0, "processed": 0, "finished": 0, "failed": 0 },
+    "result": { "failed_variant_ids": [], "unchanged_variant_ids": [] },
+    "error_message": null,
+    "created_at": "2026-12-07T10:15:03.075+01:00",
+    "updated_at": "2026-12-07T10:15:03.075+01:00"
+  }
+}
+```
+
+Pushes the hotspot changes made on the master since the previous apply to every variant, keeping the local edits made on each variant. The apply runs asynchronously: poll the returned task through [Background Tasks](#background-tasks) until its `state` is `finished` or `failed`. Applying when nothing changed is allowed and lists every variant under `unchanged_variant_ids`; a variant that failed in a previous apply is retried by the next one.
+
+### HTTP Request
+
+`POST https://api.publitas.com/v2/groups/<Group ID>/publications/<Publication ID>/apply_to_variants`
+
+### URL Parameters
+
+| Parameter      | Description                      |
+| -------------- | -------------------------------- |
+| Group ID       | The ID of a specific group       |
+| Publication ID | The ID of the master publication |
+
+### Response codes
+
+| Code | Description                                                                                     |
+| ---- | ----------------------------------------------------------------------------------------------- |
+| 202  | Accepted - The apply task was created                                                           |
+| 403  | Forbidden - Read-only API key                                                                   |
+| 404  | Not Found - Publication does not exist                                                          |
+| 409  | Conflict - Another apply of this publication is still queued or running. No new task is created |
+| 422  | Unprocessable Entity - The publication has no variants                                          |
 
 # Metatags
 
@@ -1983,6 +2160,156 @@ curl -H "Authorization: ApiKey <api_key>" "https://api.publitas.com/v2/groups/1/
 | Publication ID | The ID of a specific publication |
 | Conversion ID  | The ID of a specific conversion  |
 
+# Background Tasks
+
+Some operations run asynchronously and return a background task that you can poll. The API exposes tasks of type `apply_to_variants`, created by [Apply changes to variants](#apply-changes-to-variants).
+
+## List background tasks of a publication
+
+```shell
+# This will retrieve the apply tasks of publication 222, newest first.
+curl "https://api.publitas.com/v2/groups/1/publications/222/background_tasks?type=apply_to_variants" \
+  -H "Authorization: ApiKey <api_key>"
+```
+
+> The above command returns JSON structured like this:
+
+```json
+{
+  "background_tasks": [
+    {
+      "id": 161,
+      "publication_id": 222,
+      "type": "apply_to_variants",
+      "state": "finished",
+      "progress": { "total": 2, "processed": 2, "finished": 2, "failed": 0 },
+      "result": { "failed_variant_ids": [], "unchanged_variant_ids": [224] },
+      "error_message": null,
+      "created_at": "2026-12-07T10:20:41.112+01:00",
+      "updated_at": "2026-12-07T10:20:43.908+01:00"
+    },
+    {
+      "id": 160,
+      "publication_id": 222,
+      "type": "apply_to_variants",
+      "state": "failed",
+      "progress": { "total": 0, "processed": 0, "finished": 0, "failed": 0 },
+      "result": { "failed_variant_ids": [], "unchanged_variant_ids": [] },
+      "error_message": "Another apply to the variants is still running",
+      "created_at": "2026-12-07T10:15:03.075+01:00",
+      "updated_at": "2026-12-07T10:15:03.412+01:00"
+    }
+  ]
+}
+```
+
+Tasks are returned newest first. See the [Pagination](#understanding-pagination) section for pagination parameters and headers. Read-only API keys can read background tasks.
+
+### HTTP Request
+
+`GET https://api.publitas.com/v2/groups/<Group ID>/publications/<Publication ID>/background_tasks`
+
+### URL Parameters
+
+| Parameter      | Description                      |
+| -------------- | -------------------------------- |
+| Group ID       | The ID of a specific group       |
+| Publication ID | The ID of a specific publication |
+
+### Query Parameters
+
+| Parameter | Type   | Description                                                                                               |
+| --------- | ------ | --------------------------------------------------------------------------------------------------------- |
+| type      | String | Return only tasks of this type. `apply_to_variants` is the only supported value; any other value is a 422 |
+
+The JSON response returns a list of background tasks with the following attributes:
+
+| Field          | Type     | Description                                                                     |
+| -------------- | -------- | ------------------------------------------------------------------------------- |
+| id             | Integer  | Background task ID                                                              |
+| publication_id | Integer  | ID of the publication the task belongs to                                       |
+| type           | String   | The task type (`apply_to_variants`)                                             |
+| state          | String   | The task state (see table below for a better description)                       |
+| progress       | Object   | How far the task got (see object structure below)                               |
+| result         | Object   | The outcome of the task; its keys depend on `type` (see object structure below) |
+| error_message  | String   | Why the task failed when `state` is `failed`, `null` otherwise                  |
+| created_at     | DateTime | Time at which the task was created                                              |
+| updated_at     | DateTime | Time of the last progress update                                                |
+
+The `state` field can have one of the following values:
+
+| Value    | Description                                    |
+| -------- | ---------------------------------------------- |
+| new      | Task waiting to be picked up                   |
+| running  | Task being processed                           |
+| finished | Task completed; check `result` for the outcome |
+| failed   | Task failed; see `error_message`               |
+| canceled | Task canceled                                  |
+| retrying | Task waiting to be retried after a failure     |
+
+The `progress` object has the following attributes, all `0` until the task starts running:
+
+| Value     | Type    | Description                                |
+| --------- | ------- | ------------------------------------------ |
+| total     | Integer | Number of items the task has to process    |
+| processed | Integer | Items processed so far, finished or failed |
+| finished  | Integer | Items processed without error              |
+| failed    | Integer | Items that could not be processed          |
+
+For `apply_to_variants` tasks an item is a variant and the `result` object has the following attributes:
+
+| Value                 | Type  | Description                                                                 |
+| --------------------- | ----- | --------------------------------------------------------------------------- |
+| failed_variant_ids    | Array | IDs of the variants the apply could not update. The next apply retries them |
+| unchanged_variant_ids | Array | IDs of the variants that had nothing new to receive                         |
+
+The number of variants that received changes is `progress.finished` minus the length of `unchanged_variant_ids`.
+
+## Get a specific background task
+
+```shell
+# This endpoint retrieves a specific background task of a publication.
+curl "https://api.publitas.com/v2/groups/1/publications/222/background_tasks/161" \
+  -H "Authorization: ApiKey <api_key>"
+```
+
+> The above command returns JSON structured like this:
+
+```json
+{
+  "background_task": {
+    "id": 161,
+    "publication_id": 222,
+    "type": "apply_to_variants",
+    "state": "finished",
+    "progress": { "total": 2, "processed": 2, "finished": 2, "failed": 0 },
+    "result": { "failed_variant_ids": [], "unchanged_variant_ids": [224] },
+    "error_message": null,
+    "created_at": "2026-12-07T10:20:41.112+01:00",
+    "updated_at": "2026-12-07T10:20:43.908+01:00"
+  }
+}
+```
+
+### HTTP Request
+
+`GET https://api.publitas.com/v2/groups/<Group ID>/publications/<Publication ID>/background_tasks/<Background Task ID>`
+
+### URL Parameters
+
+| Parameter          | Description                          |
+| ------------------ | ------------------------------------ |
+| Group ID           | The ID of a specific group           |
+| Publication ID     | The ID of a specific publication     |
+| Background Task ID | The ID of a specific background task |
+
+### Response codes
+
+| Code | Description                                                                                                   |
+| ---- | ------------------------------------------------------------------------------------------------------------- |
+| 200  | OK - The task is returned                                                                                     |
+| 404  | Not Found - The task does not exist, belongs to another publication, or is of a type the API does not expose |
+
 # Languages
 
 | Name       | Code |
@@ -2557,6 +2884,8 @@ The Publitas API uses the following error codes:
 | 404        | Not Found -- The path or document could not be found                                                                                 |
 | 405        | Method Not Allowed -- You tried to access the API with an invalid method                                                             |
 | 406        | Not Acceptable -- You requested a format that isn't json                                                                             |
+| 409        | Conflict -- The request clashes with the current state of the resource, for example a task of the same kind is still running         |
+| 412        | Precondition Failed -- A required parameter is missing from the request                                                              |
 | 418        | I'm a teapot                                                                                                                         |
 | 422        | Unprocessable Entity -- We found validation errors on one or more fields, a detailed error message can be found in the response body |
 | 500        | Internal Server Error -- We had a problem with our server. Try again later                                                           |
