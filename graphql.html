@@ -325,6 +325,9 @@
                   <li>
                     <a href="#filtering-publications" class="toc-h2 toc-link" data-title="Filtering publications">Filtering publications</a>
                   </li>
+                  <li>
+                    <a href="#geo-targets" class="toc-h2 toc-link" data-title="Geo targets">Geo targets</a>
+                  </li>
               </ul>
           </li>
           <li>
@@ -384,6 +387,17 @@
       at
       width
       height
+    }
+    geoTargets {
+      levelKind
+      name
+      countryCode
+      subdivisionCode
+      wikidataId
+      postalCode
+      cityName
+      cityWikidataId
+      granularity
     }
     spreads {
       edges {
@@ -610,6 +624,134 @@
 </ul>
 
 <p>Filters can be combined and are AND-ed together. They only ever narrow results within your affiliate scope and never widen visibility. Filtering by an invalid integer ID (<code>groupId</code>, <code>accountId</code>) or an empty <code>groupSlug</code> returns an empty list rather than an error.</p>
+<h2 id='geo-targets'>Geo targets</h2><div class="highlight"><pre class="highlight plaintext"><code>query {
+  publication(slug: "weekly-deals", groupSlug: "acme") {
+    id
+    geoTargets {
+      levelKind
+      name
+      countryCode
+      subdivisionCode
+      wikidataId
+      postalCode
+      cityName
+      cityWikidataId
+      granularity
+    }
+  }
+}
+</code></pre></div>
+<blockquote>
+<p>The above query returns JSON structured like this:</p>
+</blockquote>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"publication"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"117"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"geoTargets"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+          </span><span class="nl">"levelKind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"REGION"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Overijssel"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"countryCode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"NL"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"subdivisionCode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"NL-OV"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"wikidataId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Q773"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"postalCode"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"cityName"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"cityWikidataId"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"granularity"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+          </span><span class="nl">"levelKind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CITY"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Enschede"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"countryCode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"NL"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"subdivisionCode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"NL-OV"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"wikidataId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Q10002"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"postalCode"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"cityName"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"cityWikidataId"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"granularity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ADMINISTRATIVE"</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+          </span><span class="nl">"levelKind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"POSTAL_CODE"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"7511"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"countryCode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"NL"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"subdivisionCode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"NL-OV"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"wikidataId"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"postalCode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"7511"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"cityName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Enschede"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"cityWikidataId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Q10002"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"granularity"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+      </span><span class="p">]</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div>
+<p>The <code>geoTargets</code> field on a <a href="#publication">Publication</a> lists the locations the publication is meant for. Use it to show a publication only to shoppers in those places, for example on regional catalog pages.</p>
+<h3 id='where-the-locations-come-from'>Where the locations come from</h3>
+<p>A publication gets its locations from the first of these that has any:</p>
+
+<ol>
+<li>The publication&#39;s own locations</li>
+<li>The locations of the collection the publication is in</li>
+<li>The locations of the publication&#39;s group</li>
+</ol>
+
+<p>The locations are not merged: once a level has locations, the levels below it are not used. The list is empty when none of the three has locations.</p>
+<h3 id='location-levels'>Location levels</h3>
+<p>Each location has a <code>levelKind</code>. The fields a location carries depend on its level. Fields without a value are returned as <code>null</code>.</p>
+
+<table><thead>
+<tr>
+<th>levelKind</th>
+<th>Always present</th>
+<th>Present when known</th>
+</tr>
+</thead><tbody>
+<tr>
+<td><code>COUNTRY</code></td>
+<td><code>name</code>, <code>countryCode</code></td>
+<td><code>wikidataId</code></td>
+</tr>
+<tr>
+<td><code>REGION</code></td>
+<td><code>name</code>, <code>countryCode</code>, <code>subdivisionCode</code></td>
+<td><code>wikidataId</code></td>
+</tr>
+<tr>
+<td><code>SUBREGION</code></td>
+<td><code>name</code>, <code>countryCode</code></td>
+<td><code>subdivisionCode</code>, <code>wikidataId</code></td>
+</tr>
+<tr>
+<td><code>CITY</code></td>
+<td><code>name</code>, <code>countryCode</code></td>
+<td><code>subdivisionCode</code>, <code>wikidataId</code>, <code>granularity</code></td>
+</tr>
+<tr>
+<td><code>POSTAL_CODE</code></td>
+<td><code>name</code>, <code>countryCode</code>, <code>postalCode</code></td>
+<td><code>subdivisionCode</code>, <code>cityName</code>, <code>cityWikidataId</code></td>
+</tr>
+</tbody></table>
+
+<ul>
+<li><code>countryCode</code> is an ISO 3166-1 alpha-2 code, such as <code>NL</code>.</li>
+<li><code>subdivisionCode</code> is the ISO 3166-2 code of the region the location is in, such as <code>NL-OV</code>.</li>
+<li><code>wikidataId</code> and <code>cityWikidataId</code> are <a href="https://www.wikidata.org">Wikidata</a> ids, such as <code>Q10002</code>.</li>
+<li>For a postal code, <code>name</code> and <code>postalCode</code> hold the postal code in upper case letters and digits only, such as <code>7511</code>. <code>cityName</code> and <code>cityWikidataId</code> describe the city it belongs to.</li>
+</ul>
+<h3 id='granularity'>Granularity</h3>
+<p><code>granularity</code> is only set on cities. It tells two kinds of city apart:</p>
+
+<ul>
+<li><code>ADMINISTRATIVE</code>: an area with an official boundary, such as a municipality</li>
+<li><code>SETTLEMENT</code>: a populated place without an official boundary, such as a village or hamlet</li>
+</ul>
+
+<p>It is <code>null</code> when the location provider does not say which one a city is.</p>
+<h3 id='matching-locations'>Matching locations</h3>
+<p>Match locations on <code>countryCode</code>, <code>subdivisionCode</code>, <code>postalCode</code> and the Wikidata ids. <code>name</code> and <code>cityName</code> are display text: they are in English where possible and can change, so don&#39;t use them as identifiers.</p>
 <h1 id='graphql-references'>GraphQL References</h1>
 <p>Below are the specifications for each supported field and object.</p>
 
