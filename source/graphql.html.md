@@ -46,6 +46,17 @@ query {
       width
       height
     }
+    geoTargets {
+      levelKind
+      name
+      countryCode
+      subdivisionCode
+      wikidataId
+      postalCode
+      cityName
+      cityWikidataId
+      granularity
+    }
     spreads {
       edges {
         cursor
@@ -290,6 +301,116 @@ The `publications` query accepts three optional filters that narrow the result s
 - `accountId` — restrict to publications whose group belongs to this account
 
 Filters can be combined and are AND-ed together. They only ever narrow results within your affiliate scope and never widen visibility. Filtering by an invalid integer ID (`groupId`, `accountId`) or an empty `groupSlug` returns an empty list rather than an error.
+
+## Geo targets
+
+```text
+query {
+  publication(slug: "weekly-deals", groupSlug: "acme") {
+    id
+    geoTargets {
+      levelKind
+      name
+      countryCode
+      subdivisionCode
+      wikidataId
+      postalCode
+      cityName
+      cityWikidataId
+      granularity
+    }
+  }
+}
+```
+
+> The above query returns JSON structured like this:
+
+```json
+{
+  "data": {
+    "publication": {
+      "id": "117",
+      "geoTargets": [
+        {
+          "levelKind": "REGION",
+          "name": "Overijssel",
+          "countryCode": "NL",
+          "subdivisionCode": "NL-OV",
+          "wikidataId": "Q773",
+          "postalCode": null,
+          "cityName": null,
+          "cityWikidataId": null,
+          "granularity": null
+        },
+        {
+          "levelKind": "CITY",
+          "name": "Enschede",
+          "countryCode": "NL",
+          "subdivisionCode": "NL-OV",
+          "wikidataId": "Q10002",
+          "postalCode": null,
+          "cityName": null,
+          "cityWikidataId": null,
+          "granularity": "ADMINISTRATIVE"
+        },
+        {
+          "levelKind": "POSTAL_CODE",
+          "name": "7511",
+          "countryCode": "NL",
+          "subdivisionCode": "NL-OV",
+          "wikidataId": null,
+          "postalCode": "7511",
+          "cityName": "Enschede",
+          "cityWikidataId": "Q10002",
+          "granularity": null
+        }
+      ]
+    }
+  }
+}
+```
+
+The `geoTargets` field on a [Publication](#publication) lists the locations the publication is meant for. Use it to show a publication only to shoppers in those places, for example on regional catalog pages.
+
+### Where the locations come from
+
+A publication gets its locations from the first of these that has any:
+
+1. The publication's own locations
+2. The locations of the collection the publication is in
+3. The locations of the publication's group
+
+The locations are not merged: once a level has locations, the levels below it are not used. The list is empty when none of the three has locations.
+
+### Location levels
+
+Each location has a `levelKind`. The fields a location carries depend on its level. Fields without a value are returned as `null`.
+
+| levelKind     | Always present                       | Present when known                                  |
+| ------------- | ------------------------------------ | --------------------------------------------------- |
+| `COUNTRY`     | `name`, `countryCode`                | `wikidataId`                                        |
+| `REGION`      | `name`, `countryCode`, `subdivisionCode` | `wikidataId`                                    |
+| `SUBREGION`   | `name`, `countryCode`                | `subdivisionCode`, `wikidataId`                     |
+| `CITY`        | `name`, `countryCode`                | `subdivisionCode`, `wikidataId`, `granularity`      |
+| `POSTAL_CODE` | `name`, `countryCode`, `postalCode`  | `subdivisionCode`, `cityName`, `cityWikidataId`     |
+
+- `countryCode` is an ISO 3166-1 alpha-2 code, such as `NL`.
+- `subdivisionCode` is the ISO 3166-2 code of the region the location is in, such as `NL-OV`.
+- `wikidataId` and `cityWikidataId` are [Wikidata](https://www.wikidata.org) ids, such as `Q10002`.
+- For a postal code, `name` and `postalCode` hold the postal code in upper case letters and digits only, such as `7511`. `cityName` and `cityWikidataId` describe the city it belongs to.
+
+### Granularity
+
+`granularity` is only set on cities. It tells two kinds of city apart:
+
+- `ADMINISTRATIVE`: an area with an official boundary, such as a municipality
+- `SETTLEMENT`: a populated place without an official boundary, such as a village or hamlet
+
+It is `null` when the location provider does not say which one a city is.
+
+### Matching locations
+
+Match locations on `countryCode`, `subdivisionCode`, `postalCode` and the Wikidata ids. `name` and `cityName` are display text: they are in English where possible and can change, so don't use them as identifiers.
 
 # GraphQL References
 
