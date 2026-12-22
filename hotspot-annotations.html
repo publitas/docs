@@ -305,6 +305,9 @@
             <a href="#hotspot-annotations" class="toc-h1 toc-link" data-title="Hotspot Annotations">Hotspot Annotations</a>
               <ul class="toc-list-h2">
                   <li>
+                    <a href="#hotspot-position" class="toc-h2 toc-link" data-title="Hotspot Position">Hotspot Position</a>
+                  </li>
+                  <li>
                     <a href="#product-annotations" class="toc-h2 toc-link" data-title="Product Annotations">Product Annotations</a>
                   </li>
                   <li>
@@ -340,7 +343,21 @@
 </ul>
 
 <p>The type of the hotspot annotation is determined by the required <code>type</code> attribute in the annotation&#39;s JSON data.</p>
-<h2 id='product-annotations'>Product Annotations</h2>
+<h2 id='hotspot-position'>Hotspot Position</h2>
+<p>The hotspot takes the rectangle of the link annotation in the PDF. Some authoring tools export that rectangle larger than the frame you drew: Adobe InDesign, for example, adds 2 pt on every side, so an image or animation placed over static artwork renders slightly larger than the artwork and does not line up with it.</p>
+
+<p>Every annotation type accepts an optional <code>inset</code> attribute to shrink the hotspot back to the drawn frame.</p>
+
+<ul>
+<li><code>inset</code> (number) - Points to remove from each side of the annotation rectangle. Values that are not positive numbers, or that would leave the rectangle with no width or height, are ignored.</li>
+</ul>
+<div class="highlight"><pre class="highlight json tab-json"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"video"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"appearance"</span><span class="p">:</span><span class="w"> </span><span class="s2">"animatedContent"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://example.com/animation.mp4"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"inset"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div><h2 id='product-annotations'>Product Annotations</h2>
 <p>Product Annotations allow you to link specific products from your product catalog to designated areas within your publication. This is particularly useful for creating interactive catalogs where users can click on products to view more details or make a purchase.</p>
 <h3 id='supported-attributes'>Supported Attributes</h3>
 <ul>
