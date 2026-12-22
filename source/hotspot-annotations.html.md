@@ -24,6 +24,23 @@ Currently, Publitas supports the following types of hotspot annotations:
 
 The type of the hotspot annotation is determined by the required `type` attribute in the annotation's JSON data.
 
+## Hotspot Position
+
+The hotspot takes the rectangle of the link annotation in the PDF. Some authoring tools export that rectangle larger than the frame you drew: Adobe InDesign, for example, adds 2 pt on every side, so an image or animation placed over static artwork renders slightly larger than the artwork and does not line up with it.
+
+Every annotation type accepts an optional `inset` attribute to shrink the hotspot back to the drawn frame.
+
+* `inset` (number) - Points to remove from each side of the annotation rectangle. Values that are not positive numbers, or that would leave the rectangle with no width or height, are ignored.
+
+```json
+{
+  "type": "video",
+  "appearance": "animatedContent",
+  "source": "https://example.com/animation.mp4",
+  "inset": 2
+}
+```
+
 ## Product Annotations
 Product Annotations allow you to link specific products from your product catalog to designated areas within your publication. This is particularly useful for creating interactive catalogs where users can click on products to view more details or make a purchase.
 
